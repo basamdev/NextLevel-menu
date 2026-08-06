@@ -1,0 +1,10 @@
+# Not used — this project uploads images locally via api/upload.php (XAMPP).
+# Do not enable Firebase Storage for the menu admin.
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

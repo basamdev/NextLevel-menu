@@ -1,0 +1,36 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Next Level menu collections
+    match /products/{id} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+    match /categories/{id} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+    match /offers/{id} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+    match /settings/{id} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+
+    // Compatibility aliases (if Console still has older rule names)
+    match /menuItems/{id} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+    match /menuOffers/{id} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+  }
+}

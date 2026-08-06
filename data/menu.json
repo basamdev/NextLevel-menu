@@ -1,0 +1,476 @@
+{
+  "categories": [
+    {
+      "id": "food",
+      "emoji": "🍔",
+      "name": {
+        "en": "Food",
+        "ar": "طعام",
+        "ku": "خواردن"
+      },
+      "sort": 1
+    },
+    {
+      "id": "pizza",
+      "emoji": "🍕",
+      "name": {
+        "en": "Pizza",
+        "ar": "بيتزا",
+        "ku": "پیتزا"
+      },
+      "sort": 2
+    },
+    {
+      "id": "chicken",
+      "emoji": "🍗",
+      "name": {
+        "en": "Chicken",
+        "ar": "دجاج",
+        "ku": "مریشک"
+      },
+      "sort": 3
+    },
+    {
+      "id": "snacks",
+      "emoji": "🍟",
+      "name": {
+        "en": "Snacks",
+        "ar": "سناكس",
+        "ku": "سناکس"
+      },
+      "sort": 4
+    },
+    {
+      "id": "drinks",
+      "emoji": "🥤",
+      "name": {
+        "en": "Drinks",
+        "ar": "مشروبات",
+        "ku": "خواردنەوە"
+      },
+      "sort": 5
+    },
+    {
+      "id": "coffee",
+      "emoji": "☕",
+      "name": {
+        "en": "Coffee",
+        "ar": "قهوة",
+        "ku": "قاوە"
+      },
+      "sort": 6
+    },
+    {
+      "id": "dessert",
+      "emoji": "🍰",
+      "name": {
+        "en": "Dessert",
+        "ar": "حلويات",
+        "ku": "شیرینی"
+      },
+      "sort": 7
+    },
+    {
+      "id": "gaming",
+      "emoji": "🎮",
+      "name": {
+        "en": "Gaming Packages",
+        "ar": "باقات الألعاب",
+        "ku": "پاکێجی یاری"
+      },
+      "sort": 8
+    }
+  ],
+  "products": [
+    {
+      "id": "p1",
+      "cat": "food",
+      "popular": true,
+      "name": {
+        "en": "Next Level Burger",
+        "ar": "برغر نكست ليفل",
+        "ku": "بەرگەری نێکست لێڤڵ"
+      },
+      "price": 9000,
+      "rating": 5,
+      "badge": "BEST SELLER",
+      "img": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80",
+      "available": true
+    },
+    {
+      "id": "p2",
+      "cat": "food",
+      "popular": true,
+      "name": {
+        "en": "Double Smash Burger",
+        "ar": "برغر سماش مزدوج",
+        "ku": "دەبڵ سماش بەرگەر"
+      },
+      "price": 11000,
+      "rating": 5,
+      "badge": "POPULAR",
+      "img": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
+      "available": true
+    },
+    {
+      "id": "p3",
+      "cat": "food",
+      "popular": false,
+      "name": {
+        "en": "Classic Cheeseburger",
+        "ar": "برغر جبن كلاسيك",
+        "ku": "چیزبەرگەری کلاسیک"
+      },
+      "price": 8000,
+      "rating": 4,
+      "badge": null,
+      "img": "https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?auto=format&fit=crop&w=800&q=80",
+      "available": true
+    },
+    {
+      "id": "p4",
+      "cat": "pizza",
+      "popular": true,
+      "name": {
+        "en": "Pepperoni Feast",
+        "ar": "بيتزا بيبروني",
+        "ku": "پیتزای پێپەرۆنی"
+      },
+      "price": 14000,
+      "rating": 5,
+      "badge": "BEST SELLER",
+      "img": "https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=800&q=80",
+      "available": true
+    },
+    {
+      "id": "p5",
+      "cat": "pizza",
+      "popular": false,
+      "name": {
+        "en": "Margherita",
+        "ar": "مارغريتا",
+        "ku": "مارگریتا"
+      },
+      "price": 12000,
+      "rating": 4,
+      "badge": "NEW",
+      "img": "https://images.unsplash.com/photo-1574071318508-1cdbab80d264?auto=format&fit=crop&w=800&q=80",
+      "available": true
+    },
+    {
+      "id": "p6",
+      "cat": "pizza",
+      "popular": false,
+      "name": {
+        "en": "BBQ Chicken Pizza",
+        "ar": "بيتزا دجاج باربكيو",
+        "ku": "پیتزای مریشکی BBQ"
+      },
+      "price": 15000,
+      "rating": 5,
+      "badge": "POPULAR",
+      "img": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80",
+      "available": true
+    },
+    {
+      "id": "p7",
+      "cat": "chicken",
+      "popular": true,
+      "name": {
+        "en": "Crispy Fried Chicken",
+        "ar": "دجاج مقرمش",
+        "ku": "مریشکی کریسپی"
+      },
+      "price": 10000,
+      "rating": 5,
+      "badge": "BEST SELLER",
+      "img": "https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?auto=format&fit=crop&w=800&q=80",
+      "available": true
+    },
+    {
+      "id": "p8",
+      "cat": "chicken",
+      "popular": false,
+      "name": {
+        "en": "Spicy Wings Box",
+        "ar": "بوكس أجنحة حارة",
+        "ku": "بۆکسی باڵی تیژ"
+      },
+      "price": 9500,
+      "rating": 4,
+      "badge": "POPULAR",
+      "img": "https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=800&q=80",
+      "available": true
+    },
+    {
+      "id": "p9",
+      "cat": "chicken",
+      "popular": false,
+      "name": {
+        "en": "Chicken Tenders",
+        "ar": "أصابع دجاج",
+        "ku": "تێندەری مریشک"
+      },
+      "price": 8500,
+      "rating": 4,
+      "badge": "NEW",
+      "img": "https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=800&q=80",
+      "available": true
+    },
+    {
+      "id": "p10",
+      "cat": "snacks",
+      "popular": true,
+      "name": {
+        "en": "Loaded Fries",
+        "ar": "بطاطس محملة",
+        "ku": "فرێنچی لۆدەد"
+      },
+      "price": 6000,
+      "rating": 5,
+      "badge": "POPULAR",
+      "img": "https://images.unsplash.com/photo-1576107232684-1279f390859f?auto=format&fit=crop&w=800&q=80",
+      "available": true
+    },
+    {
+      "id": "p11",
+      "cat": "snacks",
+      "popular": false,
+      "name": {
+        "en": "Nachos Supreme",
+        "ar": "ناتشوز سوبريم",
+        "ku": "ناچۆزی سەپریمم"
+      },
+      "price": 7000,
+      "rating": 4,
+      "badge": null,
+      "img": "https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?auto=format&fit=crop&w=800&q=80",
+      "available": true
+    },
+    {
+      "id": "p12",
+      "cat": "snacks",
+      "popular": false,
+      "name": {
+        "en": "Onion Rings",
+        "ar": "حلقات بصل",
+        "ku": "ئەنێن رینگ"
+      },
+      "price": 5500,
+      "rating": 4,
+      "badge": "NEW",
+      "img": "https://images.unsplash.com/photo-1639024471283-035266327bad?auto=format&fit=crop&w=800&q=80",
+      "available": true
+    },
+    {
+      "id": "p13",
+      "cat": "drinks",
+      "popular": true,
+      "name": {
+        "en": "Red Energy Blast",
+        "ar": "مشروب طاقة أحمر",
+        "ku": "خواردنەوەی وزە"
+      },
+      "price": 3500,
+      "rating": 5,
+      "badge": "BEST SELLER",
+      "img": "https://images.unsplash.com/photo-1622543925917-763c34d1a486?auto=format&fit=crop&w=800&q=80",
+      "available": true
+    },
+    {
+      "id": "p14",
+      "cat": "drinks",
+      "popular": false,
+      "name": {
+        "en": "Fresh Lemon Mint",
+        "ar": "ليمون بالنعناع",
+        "ku": "ليمۆن و نەعنا"
+      },
+      "price": 4000,
+      "rating": 4,
+      "badge": "POPULAR",
+      "img": "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80",
+      "available": true
+    },
+    {
+      "id": "p15",
+      "cat": "drinks",
+      "popular": false,
+      "name": {
+        "en": "Iced Cola",
+        "ar": "كولا مثلجة",
+        "ku": "کۆلای سارد"
+      },
+      "price": 2500,
+      "rating": 4,
+      "badge": null,
+      "img": "https://images.unsplash.com/photo-1554866585-cd94860890b7?auto=format&fit=crop&w=800&q=80",
+      "available": true
+    },
+    {
+      "id": "p16",
+      "cat": "coffee",
+      "popular": true,
+      "name": {
+        "en": "Espresso Shot",
+        "ar": "إسبريسو",
+        "ku": "ئێسپرێسۆ"
+      },
+      "price": 3000,
+      "rating": 5,
+      "badge": "POPULAR",
+      "img": "https://images.unsplash.com/photo-1510591509090-cb30bdec2b97?auto=format&fit=crop&w=800&q=80",
+      "available": true
+    },
+    {
+      "id": "p17",
+      "cat": "coffee",
+      "popular": false,
+      "name": {
+        "en": "Iced Latte",
+        "ar": "لاتيه مثلج",
+        "ku": "لاتێی سارد"
+      },
+      "price": 4500,
+      "rating": 5,
+      "badge": "NEW",
+      "img": "https://images.unsplash.com/photo-1461023058949-9ce1a8014593?auto=format&fit=crop&w=800&q=80",
+      "available": true
+    },
+    {
+      "id": "p18",
+      "cat": "coffee",
+      "popular": false,
+      "name": {
+        "en": "Cappuccino",
+        "ar": "كابتشينو",
+        "ku": "کاپوچینۆ"
+      },
+      "price": 4000,
+      "rating": 4,
+      "badge": null,
+      "img": "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=800&q=80",
+      "available": true
+    },
+    {
+      "id": "p19",
+      "cat": "dessert",
+      "popular": true,
+      "name": {
+        "en": "Chocolate Lava Cake",
+        "ar": "كيك لافا شوكولاتة",
+        "ku": "کێکی چۆکلێت لاڤا"
+      },
+      "price": 6500,
+      "rating": 5,
+      "badge": "BEST SELLER",
+      "img": "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80",
+      "available": true
+    },
+    {
+      "id": "p20",
+      "cat": "dessert",
+      "popular": false,
+      "name": {
+        "en": "Cheesecake Slice",
+        "ar": "تشيز كيك",
+        "ku": "چیزکەیک"
+      },
+      "price": 6000,
+      "rating": 4,
+      "badge": "NEW",
+      "img": "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=800&q=80",
+      "available": true
+    },
+    {
+      "id": "p21",
+      "cat": "dessert",
+      "popular": false,
+      "name": {
+        "en": "Ice Cream Cup",
+        "ar": "كوب آيس كريم",
+        "ku": "ئایسکریم"
+      },
+      "price": 5000,
+      "rating": 4,
+      "badge": "POPULAR",
+      "img": "https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?auto=format&fit=crop&w=800&q=80",
+      "available": true
+    },
+    {
+      "id": "p22",
+      "cat": "gaming",
+      "popular": true,
+      "name": {
+        "en": "1 Hour PC Gaming",
+        "ar": "ساعة ألعاب PC",
+        "ku": "١ کاتژمێر یاری PC"
+      },
+      "price": 5000,
+      "rating": 5,
+      "badge": "BEST SELLER",
+      "img": "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80",
+      "available": true
+    },
+    {
+      "id": "p23",
+      "cat": "gaming",
+      "popular": true,
+      "name": {
+        "en": "PS5 Session (1 Hour)",
+        "ar": "جلسة PS5 ساعة",
+        "ku": "١ کاتژمێر PS5"
+      },
+      "price": 6000,
+      "rating": 5,
+      "badge": "POPULAR",
+      "img": "https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?auto=format&fit=crop&w=800&q=80",
+      "available": true
+    },
+    {
+      "id": "p24",
+      "cat": "gaming",
+      "popular": false,
+      "name": {
+        "en": "VIP Room (1 Hour)",
+        "ar": "غرفة VIP ساعة",
+        "ku": "١ کاتژمێر VIP"
+      },
+      "price": 15000,
+      "rating": 5,
+      "badge": "NEW",
+      "img": "https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=800&q=80",
+      "available": true
+    },
+    {
+      "id": "p25",
+      "cat": "gaming",
+      "popular": false,
+      "name": {
+        "en": "Okey Table (1 Hour)",
+        "ar": "طاولة أوكي ساعة",
+        "ku": "١ کاتژمێر مێزی ئۆکەی"
+      },
+      "price": 4000,
+      "rating": 4,
+      "badge": "POPULAR",
+      "img": "https://images.unsplash.com/photo-1611195974226-a6a9bea5c0f3?auto=format&fit=crop&w=800&q=80",
+      "available": true
+    },
+    {
+      "id": "p26",
+      "cat": "gaming",
+      "popular": false,
+      "name": {
+        "en": "Night Gamer Pack",
+        "ar": "باقة اللاعب الليلية",
+        "ku": "پاکێجی شەوی یاریزان"
+      },
+      "price": 25000,
+      "rating": 5,
+      "badge": "BEST SELLER",
+      "img": "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80",
+      "available": true
+    }
+  ]
+}

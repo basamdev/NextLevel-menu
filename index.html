@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050505" />
+  <title>Next Level Game Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer" />
+  <style>
+    :root {
+      --bg: #050505;
+      --red: #e10600;
+      --red-hot: #ff1f1f;
+      --red-deep: #8b0000;
+      --text: #ffffff;
+      --muted: rgba(255, 255, 255, 0.8);
+      --glass: rgba(12, 8, 8, 0.42);
+      --glass-strong: rgba(8, 4, 4, 0.72);
+      --neon: rgba(225, 6, 0, 0.75);
+      --nav-h: 80px;
+      --spot-x: 50%;
+      --spot-y: 40%;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Poppins", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      border: 0;
+      background: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* Fixed full-screen hero background — do not replace */
+    .hero-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background: url("images/backgrounds/hero.png") center / cover no-repeat;
+      background-color: var(--bg);
+    }
+
+    .hero-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: rgba(0, 0, 0, 0.35);
+    }
+
+    #spotlight {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: radial-gradient(
+        520px circle at var(--spot-x) var(--spot-y),
+        rgba(225, 6, 0, 0.16),
+        transparent 55%
+      );
+      transition: background 0.08s linear;
+      mix-blend-mode: screen;
+    }
+
+    #particles {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .page {
+      position: relative;
+      z-index: 3;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ——— Navbar ——— */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      margin: 0.85rem clamp(0.85rem, 2.5vw, 1.75rem) 0;
+      padding: 0 clamp(1.1rem, 3vw, 1.75rem);
+      border-radius: 18px;
+      background: linear-gradient(
+        180deg,
+        rgba(20, 10, 10, 0.55) 0%,
+        rgba(8, 4, 4, 0.4) 100%
+      );
+      backdrop-filter: blur(28px) saturate(160%);
+      -webkit-backdrop-filter: blur(28px) saturate(160%);
+      border: 1px solid rgba(255, 40, 40, 0.55);
+      box-shadow:
+        0 0 0 1px rgba(225, 6, 0, 0.12),
+        0 10px 40px rgba(0, 0, 0, 0.45),
+        0 0 28px rgba(225, 6, 0, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      animation: fade-down 0.7s ease both;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: auto;
+      height: 64px;
+      max-width: 96px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 14px rgba(225, 6, 0, 0.55));
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.02;
+      min-width: 0;
+      gap: 0.15rem;
+    }
+
+    .brand-name {
+      font-family: "Orbitron", sans-serif;
+      font-weight: 800;
+      font-size: clamp(0.78rem, 2.2vw, 1.02rem);
+      letter-spacing: 0.14em;
+      white-space: nowrap;
+    }
+
+    .brand-name .next {
+      color: #fff;
+    }
+
+    .brand-name .level {
+      color: var(--red-hot);
+    }
+
+    .brand-sub {
+      font-family: "Orbitron", sans-serif;
+      font-weight: 500;
+      font-size: 0.6rem;
+      letter-spacing: 0.32em;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .lang-toggle,
+    .menu-toggle {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(225, 6, 0, 0.4);
+      color: #fff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+    }
+
+    .lang-toggle:hover,
+    .menu-toggle:hover,
+    .lang-toggle[aria-expanded="true"],
+    .menu-toggle[aria-expanded="true"] {
+      background: rgba(225, 6, 0, 0.2);
+      border-color: rgba(255, 60, 60, 0.9);
+      box-shadow: 0 0 18px rgba(225, 6, 0, 0.4);
+      transform: translateY(-1px);
+    }
+
+    .lang-toggle {
+      width: auto;
+      padding: 0 1rem;
+      gap: 0.5rem;
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+    }
+
+    .lang-toggle .flag {
+      width: 22px;
+      height: 15px;
+      object-fit: cover;
+      border-radius: 2px;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.15);
+      flex-shrink: 0;
+    }
+
+    .lang-option .flag,
+    .lang-btn .flag {
+      width: 28px;
+      height: 19px;
+      object-fit: cover;
+      border-radius: 3px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.12);
+      flex-shrink: 0;
+    }
+
+    .lang-btn .flag {
+      width: 36px;
+      height: 24px;
+      border-radius: 4px;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+    }
+
+    .lang-panel {
+      position: absolute;
+      top: calc(100% + 0.65rem);
+      right: 0;
+      min-width: 210px;
+      padding: 0.5rem;
+      border-radius: 14px;
+      background: var(--glass-strong);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(225, 6, 0, 0.5);
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5), 0 0 24px rgba(225, 6, 0, 0.18);
+      display: none;
+      flex-direction: column;
+      gap: 0.3rem;
+      z-index: 60;
+    }
+
+    .lang-wrap {
+      position: relative;
+    }
+
+    .lang-panel.is-open {
+      display: flex;
+      animation: fade-up 0.25s ease;
+    }
+
+    .lang-option {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.78rem 0.9rem;
+      border-radius: 10px;
+      text-align: left;
+      transition: background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .lang-option:hover,
+    .lang-option.is-active {
+      background: rgba(225, 6, 0, 0.22);
+    }
+
+    .lang-option.is-active {
+      box-shadow: inset 0 0 0 1px rgba(255, 50, 50, 0.55);
+    }
+
+    .mobile-menu {
+      position: absolute;
+      top: calc(100% + 0.65rem);
+      right: 0;
+      min-width: 230px;
+      padding: 0.6rem;
+      border-radius: 14px;
+      background: var(--glass-strong);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(225, 6, 0, 0.5);
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+      display: none;
+      flex-direction: column;
+      gap: 0.25rem;
+      z-index: 60;
+    }
+
+    .menu-wrap {
+      position: relative;
+    }
+
+    .mobile-menu.is-open {
+      display: flex;
+      animation: fade-up 0.25s ease;
+    }
+
+    .mobile-menu a {
+      padding: 0.8rem 0.95rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: background 0.2s ease;
+    }
+
+    .mobile-menu a:hover {
+      background: rgba(225, 6, 0, 0.22);
+    }
+
+    /* ——— Hero ——— */
+    .hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(2rem, 5vw, 3.75rem) clamp(1.15rem, 4vw, 2.5rem) clamp(2.25rem, 5vw, 3.5rem);
+      text-align: center;
+      gap: clamp(2rem, 5vw, 3.25rem);
+    }
+
+    .hero-content {
+      max-width: 920px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.55rem;
+      animation: fade-up 0.9s ease 0.15s both;
+    }
+
+    .hero-title {
+      font-family: "Orbitron", sans-serif;
+      font-weight: 800;
+      font-size: clamp(3.4rem, 13vw, 7.2rem);
+      line-height: 0.84;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      filter: drop-shadow(0 0 22px rgba(225, 6, 0, 0.35));
+    }
+
+    .hero-title span {
+      display: block;
+    }
+
+    .hero-title .play {
+      color: #fff;
+      text-shadow:
+        0 0 18px rgba(225, 6, 0, 0.35),
+        0 0 42px rgba(225, 6, 0, 0.22),
+        0 0 28px rgba(255, 255, 255, 0.12);
+    }
+
+    .hero-title .eat {
+      color: var(--red-hot);
+      text-shadow:
+        0 0 22px rgba(225, 6, 0, 0.75),
+        0 0 48px rgba(225, 6, 0, 0.45),
+        0 0 80px rgba(225, 6, 0, 0.25);
+    }
+
+    .hero-title .relax {
+      color: #fff;
+      text-shadow:
+        0 0 18px rgba(225, 6, 0, 0.35),
+        0 0 42px rgba(225, 6, 0, 0.22),
+        0 0 28px rgba(255, 255, 255, 0.12);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 2.5vw, 1.28rem);
+      font-weight: 400;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      max-width: 32rem;
+      margin-top: 0.15rem;
+    }
+
+    .cta {
+      margin-top: 0.55rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.95rem;
+      padding: 1.2rem 2.45rem;
+      border-radius: 999px;
+      font-family: "Orbitron", sans-serif;
+      font-weight: 700;
+      font-size: clamp(0.88rem, 2.1vw, 1.05rem);
+      letter-spacing: 0.14em;
+      color: #fff;
+      background: linear-gradient(135deg, #6d0000 0%, var(--red) 42%, var(--red-hot) 100%);
+      border: 1px solid rgba(255, 140, 140, 0.5);
+      box-shadow:
+        0 0 0 1px rgba(225, 6, 0, 0.4),
+        0 0 28px rgba(225, 6, 0, 0.65),
+        0 0 56px rgba(225, 6, 0, 0.35),
+        0 10px 30px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+      animation: cta-glow 2.4s ease-in-out infinite;
+    }
+
+    .cta i {
+      font-size: 0.95em;
+      animation: arrow-nudge 1.2s ease-in-out infinite;
+    }
+
+    .cta:hover {
+      transform: translateY(-4px) scale(1.045);
+      box-shadow:
+        0 0 0 1px rgba(255, 90, 90, 0.75),
+        0 0 42px rgba(225, 6, 0, 0.9),
+        0 0 84px rgba(225, 6, 0, 0.5),
+        0 16px 40px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      filter: brightness(1.1) saturate(1.08);
+    }
+
+    .cta:hover i {
+      animation: arrow-nudge-fast 0.55s ease-in-out infinite;
+    }
+
+    .cta:active {
+      transform: translateY(-1px) scale(1.02);
+    }
+
+    @keyframes arrow-nudge {
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+      50% {
+        transform: translateX(6px);
+      }
+    }
+
+    @keyframes arrow-nudge-fast {
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+      50% {
+        transform: translateX(8px);
+      }
+    }
+
+    @keyframes cta-glow {
+      0%,
+      100% {
+        box-shadow:
+          0 0 0 1px rgba(225, 6, 0, 0.4),
+          0 0 28px rgba(225, 6, 0, 0.65),
+          0 0 56px rgba(225, 6, 0, 0.35),
+          0 10px 30px rgba(0, 0, 0, 0.35),
+          inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      }
+      50% {
+        box-shadow:
+          0 0 0 1px rgba(255, 90, 90, 0.6),
+          0 0 40px rgba(225, 6, 0, 0.85),
+          0 0 72px rgba(225, 6, 0, 0.45),
+          0 10px 30px rgba(0, 0, 0, 0.35),
+          inset 0 1px 0 rgba(255, 255, 255, 0.32);
+      }
+    }
+
+    /* ——— Language ——— */
+    .lang-section {
+      width: min(720px, 100%);
+      padding: 1.65rem 1.45rem 1.75rem;
+      border-radius: 20px;
+      background: linear-gradient(
+        180deg,
+        rgba(18, 8, 8, 0.5) 0%,
+        rgba(8, 4, 4, 0.38) 100%
+      );
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      border: 1px solid rgba(255, 45, 45, 0.48);
+      box-shadow:
+        0 14px 44px rgba(0, 0, 0, 0.4),
+        0 0 28px rgba(225, 6, 0, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      animation: fade-up 0.9s ease 0.3s both;
+    }
+
+    .lang-section h2 {
+      font-family: "Orbitron", sans-serif;
+      font-size: clamp(0.82rem, 2.2vw, 1rem);
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+      color: rgba(255, 255, 255, 0.94);
+    }
+
+    .lang-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.9rem;
+    }
+
+    .lang-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      min-height: 102px;
+      padding: 1rem 0.7rem;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(225, 6, 0, 0.42);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: background 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease, transform 0.28s ease;
+    }
+
+    .lang-btn .label {
+      font-size: 0.92rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+    }
+
+    .lang-btn:hover {
+      transform: translateY(-3px);
+      background: rgba(225, 6, 0, 0.18);
+      border-color: rgba(255, 55, 55, 0.85);
+      box-shadow: 0 0 24px rgba(225, 6, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .lang-btn.is-active {
+      background: rgba(225, 6, 0, 0.26);
+      border-color: rgba(255, 70, 70, 0.95);
+      box-shadow:
+        0 0 28px rgba(225, 6, 0, 0.45),
+        inset 0 0 0 1px rgba(255, 120, 120, 0.25);
+    }
+
+    /* ——— Features ——— */
+    .features {
+      width: min(1140px, 100%);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.1rem;
+      animation: fade-up 0.9s ease 0.45s both;
+    }
+
+    .feature-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.95rem;
+      min-height: 142px;
+      padding: 1.45rem 1rem;
+      border-radius: 18px;
+      text-align: center;
+      background: linear-gradient(
+        160deg,
+        rgba(20, 8, 8, 0.52) 0%,
+        rgba(8, 4, 4, 0.36) 100%
+      );
+      backdrop-filter: blur(20px) saturate(150%);
+      -webkit-backdrop-filter: blur(20px) saturate(150%);
+      border: 1px solid rgba(225, 6, 0, 0.42);
+      box-shadow:
+        0 12px 32px rgba(0, 0, 0, 0.32),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      transition: transform 0.32s ease, border-color 0.32s ease, box-shadow 0.32s ease, background 0.32s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+      background: linear-gradient(
+        160deg,
+        rgba(40, 8, 8, 0.62) 0%,
+        rgba(14, 4, 4, 0.48) 100%
+      );
+      border-color: rgba(255, 60, 60, 0.85);
+      box-shadow:
+        0 20px 44px rgba(0, 0, 0, 0.45),
+        0 0 32px rgba(225, 6, 0, 0.32),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .feature-card .icon-wrap {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: rgba(225, 6, 0, 0.12);
+      border: 1px solid rgba(225, 6, 0, 0.35);
+      box-shadow: 0 0 18px rgba(225, 6, 0, 0.2);
+    }
+
+    .feature-card i {
+      font-size: 1.35rem;
+      color: var(--red-hot);
+      filter: drop-shadow(0 0 12px rgba(225, 6, 0, 0.65));
+    }
+
+    .feature-card span {
+      font-size: clamp(0.78rem, 1.6vw, 0.92rem);
+      font-weight: 500;
+      line-height: 1.35;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    /* ——— Animations ——— */
+    @keyframes fade-up {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fade-down {
+      from {
+        opacity: 0;
+        transform: translateY(-14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ——— RTL ——— */
+    html[dir="rtl"] .brand-sub {
+      letter-spacing: 0.12em;
+    }
+
+    html[dir="rtl"] .cta i {
+      animation-name: arrow-nudge-rtl;
+    }
+
+    html[dir="rtl"] .cta:hover i {
+      animation-name: arrow-nudge-rtl-fast;
+    }
+
+    @keyframes arrow-nudge-rtl {
+      0%,
+      100% {
+        transform: scaleX(-1) translateX(0);
+      }
+      50% {
+        transform: scaleX(-1) translateX(6px);
+      }
+    }
+
+    @keyframes arrow-nudge-rtl-fast {
+      0%,
+      100% {
+        transform: scaleX(-1) translateX(0);
+      }
+      50% {
+        transform: scaleX(-1) translateX(8px);
+      }
+    }
+
+    html[dir="rtl"] .lang-toggle,
+    html[dir="rtl"] .lang-option {
+      flex-direction: row-reverse;
+    }
+
+    .site-foot {
+      position: relative;
+      z-index: 2;
+      margin: 0 auto 1.5rem;
+      width: min(1100px, calc(100% - 2rem));
+      padding: 0.9rem 1.1rem;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      background: rgba(10, 5, 5, 0.72);
+      border: 1px solid rgba(225, 6, 0, 0.4);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    .foot-hours {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 0.88rem;
+    }
+    .foot-status {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 0.3rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(34, 197, 94, 0.5);
+      background: rgba(34, 197, 94, 0.15);
+      color: #86efac;
+    }
+    .foot-status.is-closed {
+      border-color: rgba(255, 80, 80, 0.5);
+      background: rgba(225, 6, 0, 0.18);
+      color: #ffb4b4;
+    }
+    .foot-social {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+    .foot-social a {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      border: 1px solid rgba(225, 6, 0, 0.4);
+      background: rgba(255, 255, 255, 0.05);
+      transition: 0.2s ease;
+    }
+    .foot-social a:hover {
+      background: rgba(225, 6, 0, 0.28);
+      box-shadow: 0 0 14px rgba(225, 6, 0, 0.35);
+    }
+
+    /* ——— Responsive ——— */
+    @media (max-width: 1100px) {
+      .hero-title {
+        font-size: clamp(3.2rem, 12vw, 6rem);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .features {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.95rem;
+      }
+
+      .hero {
+        gap: 2.25rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      :root {
+        --nav-h: 68px;
+      }
+
+      .navbar {
+        margin: 0.65rem 0.65rem 0;
+        padding: 0 0.9rem;
+        border-radius: 14px;
+      }
+
+      .brand-mark {
+        height: 46px;
+        max-width: 70px;
+      }
+
+      .brand-sub {
+        display: none;
+      }
+
+      .lang-toggle .lang-code {
+        display: none;
+      }
+
+      .hero-title {
+        font-size: clamp(2.85rem, 15vw, 4.2rem);
+        line-height: 0.86;
+        letter-spacing: 0.06em;
+      }
+
+      .hero-content {
+        gap: 1.25rem;
+      }
+
+      .cta {
+        padding: 1.05rem 1.85rem;
+        width: min(100%, 320px);
+        justify-content: center;
+      }
+
+      .lang-section {
+        padding: 1.25rem 1rem 1.35rem;
+        border-radius: 16px;
+      }
+
+      .lang-grid {
+        grid-template-columns: 1fr;
+        gap: 0.7rem;
+      }
+
+      .lang-btn {
+        flex-direction: row;
+        justify-content: flex-start;
+        min-height: 64px;
+        padding: 0.85rem 1.1rem;
+        gap: 0.85rem;
+      }
+
+      .lang-btn .flag {
+        width: 32px;
+        height: 22px;
+      }
+
+      .features {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+      }
+
+      .feature-card {
+        min-height: 124px;
+        padding: 1.1rem 0.7rem;
+        gap: 0.75rem;
+      }
+
+      .feature-card .icon-wrap {
+        width: 44px;
+        height: 44px;
+      }
+
+      .hero {
+        padding: 1.5rem 1rem 2rem;
+        gap: 1.75rem;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .features {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      html {
+        scroll-behavior: auto;
+      }
+
+      #spotlight {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hero-bg" role="img" aria-label="Next Level gaming lounge"></div>
+  <div class="hero-overlay" aria-hidden="true"></div>
+  <div id="spotlight" aria-hidden="true"></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+
+  <div class="page">
+    <header class="navbar">
+      <a class="brand" href="reload.html" aria-label="Next Level — click reload, double-click admin">
+        <img class="brand-mark" src="images/nextlevel.png" alt="Next Level" width="96" height="64" />
+        <span class="brand-text">
+          <span class="brand-name">
+            <span class="next">NEXT</span>
+            <span class="level"> LEVEL</span>
+          </span>
+          <span class="brand-sub" data-i18n="brandSub">GAME CENTER</span>
+        </span>
+      </a>
+
+      <div class="nav-actions">
+        <div class="lang-wrap">
+          <button
+            class="lang-toggle"
+            id="langToggle"
+            type="button"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-controls="langPanel"
+          >
+            <img class="flag" id="navLangFlag" src="images/flags/uk.svg" alt="" width="22" height="15" />
+            <span class="lang-code" id="navLangCode">EN</span>
+            <i class="fa-solid fa-chevron-down" style="font-size: 0.65rem; opacity: 0.75"></i>
+          </button>
+          <div class="lang-panel" id="langPanel" role="menu">
+            <button class="lang-option" type="button" data-lang="en" role="menuitem">
+              <img class="flag" src="images/flags/uk.svg" alt="" width="28" height="19" /><span>English</span>
+            </button>
+            <button class="lang-option" type="button" data-lang="ar" role="menuitem">
+              <img class="flag" src="images/flags/iraq.svg" alt="" width="28" height="19" /><span>العربية</span>
+            </button>
+            <button class="lang-option" type="button" data-lang="ku" role="menuitem">
+              <img class="flag" src="images/flags/kurdistan.svg" alt="" width="28" height="19" /><span>کوردی</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="menu-wrap">
+          <button
+            class="menu-toggle"
+            id="menuToggle"
+            type="button"
+            aria-label="Open menu"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-controls="mobileMenu"
+          >
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <nav class="mobile-menu" id="mobileMenu" aria-label="Site menu">
+            <a href="#language" data-i18n="navLanguage">Language</a>
+            <a href="#features" data-i18n="navFeatures">Features</a>
+            <a href="menu.html" data-i18n="navMenu">Explore Menu</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main class="hero">
+      <div class="hero-content">
+        <h1 class="hero-title" aria-label="Play Eat Relax">
+          <span class="play">PLAY</span>
+          <span class="eat">EAT</span>
+          <span class="relax">RELAX</span>
+        </h1>
+        <p class="hero-subtitle" data-i18n="subtitle">
+          The Ultimate Gaming Experience in Erbil
+        </p>
+        <a class="cta" href="menu.html">
+          <span data-i18n="cta">EXPLORE MENU</span>
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <section class="lang-section" id="language" aria-labelledby="langHeading">
+        <h2 id="langHeading" data-i18n="chooseLang">Choose Your Language</h2>
+        <div class="lang-grid" role="group" aria-label="Language selection">
+          <button class="lang-btn" type="button" data-lang="en">
+            <img class="flag" src="images/flags/uk.svg" alt="United Kingdom" width="36" height="24" />
+            <span class="label">English</span>
+          </button>
+          <button class="lang-btn" type="button" data-lang="ar">
+            <img class="flag" src="images/flags/iraq.svg" alt="Iraq" width="36" height="24" />
+            <span class="label">العربية</span>
+          </button>
+          <button class="lang-btn" type="button" data-lang="ku">
+            <img class="flag" src="images/flags/kurdistan.svg" alt="Kurdistan" width="36" height="24" />
+            <span class="label">کوردی</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="features" id="features" aria-label="Features">
+        <article class="feature-card">
+          <div class="icon-wrap"><i class="fa-solid fa-computer" aria-hidden="true"></i></div>
+          <span data-i18n="featPcs">High-End Gaming PCs</span>
+        </article>
+        <article class="feature-card">
+          <div class="icon-wrap"><i class="fa-brands fa-playstation" aria-hidden="true"></i></div>
+          <span data-i18n="featPs5">PlayStation 5</span>
+        </article>
+        <article class="feature-card">
+          <div class="icon-wrap"><i class="fa-solid fa-table" aria-hidden="true"></i></div>
+          <span data-i18n="featOkey">Okey Tables</span>
+        </article>
+        <article class="feature-card">
+          <div class="icon-wrap"><i class="fa-solid fa-wifi" aria-hidden="true"></i></div>
+          <span data-i18n="featNet">Fast &amp; Stable Internet</span>
+        </article>
+        <article class="feature-card">
+          <div class="icon-wrap"><i class="fa-solid fa-crown" aria-hidden="true"></i></div>
+          <span data-i18n="featVip">VIP Room Available</span>
+        </article>
+        <article class="feature-card">
+          <div class="icon-wrap"><i class="fa-solid fa-utensils" aria-hidden="true"></i></div>
+          <span data-i18n="featFood">Food &amp; Drinks</span>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-foot" id="siteFoot">
+      <div class="foot-hours">
+        <span class="foot-status" id="footStatus">OPEN NOW</span>
+        <span id="footHours">16:00 – 02:00</span>
+      </div>
+      <div class="foot-social" id="footSocial"></div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const LANG_KEY = "nl_lang";
+      const langs = {
+        en: {
+          code: "EN",
+          flag: "images/flags/uk.svg",
+          dir: "ltr",
+          brandSub: "GAME CENTER",
+          subtitle: "The Ultimate Gaming Experience in Erbil",
+          cta: "EXPLORE MENU",
+          chooseLang: "Choose Your Language",
+          featPcs: "High-End Gaming PCs",
+          featPs5: "PlayStation 5",
+          featOkey: "Okey Tables",
+          featNet: "Fast & Stable Internet",
+          featVip: "VIP Room Available",
+          featFood: "Food & Drinks",
+          navLanguage: "Language",
+          navFeatures: "Features",
+          navMenu: "Explore Menu",
+        },
+        ar: {
+          code: "AR",
+          flag: "images/flags/iraq.svg",
+          dir: "rtl",
+          brandSub: "مركز الألعاب",
+          subtitle: "تجربة الألعاب القصوى في أربيل",
+          cta: "استكشف القائمة",
+          chooseLang: "اختر لغتك",
+          featPcs: "أجهزة ألعاب عالية الأداء",
+          featPs5: "بلايستيشن 5",
+          featOkey: "طاولات أوكي",
+          featNet: "إنترنت سريع ومستقر",
+          featVip: "غرفة VIP متاحة",
+          featFood: "مأكولات ومشروبات",
+          navLanguage: "اللغة",
+          navFeatures: "المميزات",
+          navMenu: "استكشف القائمة",
+        },
+        ku: {
+          code: "KU",
+          flag: "images/flags/kurdistan.svg",
+          dir: "rtl",
+          brandSub: "سەنتەری یاری",
+          subtitle: "باشترین ئەزموونی یاری لە هەولێر",
+          cta: "مینیو ببینە",
+          chooseLang: "زمانەکەت هەڵبژێرە",
+          featPcs: "کۆمپیوتەری یاری بەهێز",
+          featPs5: "پلەیستەیشن ٥",
+          featOkey: "مێزی ئۆکەی",
+          featNet: "ئینتەرنێتی خێرا و جێگیر",
+          featVip: "ژووری VIP بەردەستە",
+          featFood: "خواردن و خواردنەوە",
+          navLanguage: "زمان",
+          navFeatures: "تایبەتمەندییەکان",
+          navMenu: "مینیو ببینە",
+        },
+      };
+
+      const langToggle = document.getElementById("langToggle");
+      const langPanel = document.getElementById("langPanel");
+      const menuToggle = document.getElementById("menuToggle");
+      const mobileMenu = document.getElementById("mobileMenu");
+      const navLangFlag = document.getElementById("navLangFlag");
+      const navLangCode = document.getElementById("navLangCode");
+
+      function getSavedLang() {
+        const saved = localStorage.getItem(LANG_KEY);
+        return langs[saved] ? saved : "en";
+      }
+
+      function applyLanguage(lang) {
+        const pack = langs[lang] || langs.en;
+        localStorage.setItem(LANG_KEY, lang);
+        document.documentElement.lang = lang === "ku" ? "ckb" : lang;
+        document.documentElement.dir = pack.dir;
+
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          const key = el.getAttribute("data-i18n");
+          if (pack[key] != null) el.textContent = pack[key];
+        });
+
+        navLangFlag.src = pack.flag;
+        navLangFlag.alt = pack.code;
+        navLangCode.textContent = pack.code;
+
+        document.querySelectorAll("[data-lang]").forEach(function (btn) {
+          btn.classList.toggle("is-active", btn.getAttribute("data-lang") === lang);
+        });
+      }
+
+      function closePanels() {
+        langPanel.classList.remove("is-open");
+        mobileMenu.classList.remove("is-open");
+        langToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-expanded", "false");
+      }
+
+      langToggle.addEventListener("click", function (e) {
+        e.stopPropagation();
+        const open = !langPanel.classList.contains("is-open");
+        mobileMenu.classList.remove("is-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        langPanel.classList.toggle("is-open", open);
+        langToggle.setAttribute("aria-expanded", String(open));
+      });
+
+      menuToggle.addEventListener("click", function (e) {
+        e.stopPropagation();
+        const open = !mobileMenu.classList.contains("is-open");
+        langPanel.classList.remove("is-open");
+        langToggle.setAttribute("aria-expanded", "false");
+        mobileMenu.classList.toggle("is-open", open);
+        menuToggle.setAttribute("aria-expanded", String(open));
+      });
+
+      document.addEventListener("click", function () {
+        closePanels();
+      });
+
+      langPanel.addEventListener("click", function (e) {
+        e.stopPropagation();
+      });
+
+      mobileMenu.addEventListener("click", function (e) {
+        if (e.target.closest("a")) closePanels();
+        else e.stopPropagation();
+      });
+
+      document.querySelectorAll("[data-lang]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyLanguage(btn.getAttribute("data-lang"));
+          closePanels();
+        });
+      });
+
+      applyLanguage(getSavedLang());
+
+      /* Soft mouse spotlight */
+      const root = document.documentElement;
+      let spotX = window.innerWidth * 0.5;
+      let spotY = window.innerHeight * 0.4;
+      let targetX = spotX;
+      let targetY = spotY;
+
+      window.addEventListener("pointermove", function (e) {
+        targetX = e.clientX;
+        targetY = e.clientY;
+      });
+
+      function updateSpotlight() {
+        spotX += (targetX - spotX) * 0.12;
+        spotY += (targetY - spotY) * 0.12;
+        root.style.setProperty("--spot-x", spotX + "px");
+        root.style.setProperty("--spot-y", spotY + "px");
+        requestAnimationFrame(updateSpotlight);
+      }
+      requestAnimationFrame(updateSpotlight);
+
+      /* Particles */
+      const canvas = document.getElementById("particles");
+      const ctx = canvas.getContext("2d");
+      let particles = [];
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(window.innerWidth * dpr);
+        canvas.height = Math.floor(window.innerHeight * dpr);
+        canvas.style.width = window.innerWidth + "px";
+        canvas.style.height = window.innerHeight + "px";
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function spawn() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        return {
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 1.6 + 0.3,
+          vx: (Math.random() - 0.5) * 0.22,
+          vy: -Math.random() * 0.32 - 0.06,
+          life: Math.random() * 0.45 + 0.3,
+          pulse: Math.random() * Math.PI * 2,
+        };
+      }
+
+      function initParticles() {
+        const count = Math.min(95, Math.floor((window.innerWidth * window.innerHeight) / 14000));
+        particles = Array.from({ length: count }, spawn);
+      }
+
+      function frame() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        ctx.clearRect(0, 0, w, h);
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.pulse += 0.03;
+          if (p.y < -10 || p.x < -10 || p.x > w + 10) {
+            particles[i] = spawn();
+            particles[i].y = h + 8;
+            continue;
+          }
+          const alpha = (0.18 + 0.38 * Math.sin(p.pulse)) * p.life;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(255, 55, 55," + alpha + ")";
+          ctx.shadowBlur = 12;
+          ctx.shadowColor = "rgba(225, 6, 0, 0.8)";
+          ctx.fill();
+        }
+        ctx.shadowBlur = 0;
+        requestAnimationFrame(frame);
+      }
+
+      window.addEventListener("resize", function () {
+        resize();
+        initParticles();
+      });
+
+      resize();
+      initParticles();
+      requestAnimationFrame(frame);
+    })();
+  </script>
+  <script type="module">
+    import { bindLogoNav } from "./js/logo-nav.js";
+    import { fetchSettings, isVenueOpen, formatHoursLabel, formatOpenClose } from "./js/menu-store.js";
+
+    bindLogoNav(document.querySelector(".navbar .brand"), "reload.html", "admin.html");
+
+    const statusLabels = {
+      en: { open: "OPEN NOW", closed: "CLOSED", hours: "Hours", opens: "Opens", closes: "Closes" },
+      ar: { open: "مفتوح الآن", closed: "مغلق", hours: "الساعات", opens: "يفتح", closes: "يغلق" },
+      ku: { open: "ئێستا کراوەیە", closed: "داخراوە", hours: "کاتەکان", opens: "دەکرێتەوە", closes: "دادەخرێت" },
+    };
+
+    function currentLang() {
+      const l = localStorage.getItem("nl_lang");
+      return l === "ar" || l === "ku" ? l : "en";
+    }
+
+    try {
+      const settings = await fetchSettings();
+      const open = isVenueOpen(settings);
+      const pack = statusLabels[currentLang()];
+      const oc = formatOpenClose(settings);
+      const status = document.getElementById("footStatus");
+      const hours = document.getElementById("footHours");
+      const socialEl = document.getElementById("footSocial");
+      if (status) {
+        status.textContent = open ? pack.open : pack.closed;
+        status.classList.toggle("is-closed", !open);
+      }
+      if (hours) {
+        hours.textContent =
+          pack.opens + " " + oc.open + " · " + pack.closes + " " + oc.close;
+      }
+      if (socialEl) {
+        const social = settings.social || {};
+        const links = [
+          ["instagram", "fa-brands fa-instagram"],
+          ["facebook", "fa-brands fa-facebook-f"],
+          ["tiktok", "fa-brands fa-tiktok"],
+          ["youtube", "fa-brands fa-youtube"],
+          ["snapchat", "fa-brands fa-snapchat"],
+        ];
+        let html = links.map(function (pair) {
+          const url = social[pair[0]];
+          if (!url) return "";
+          return '<a href="' + url + '" target="_blank" rel="noopener noreferrer"><i class="' + pair[1] + '"></i></a>';
+        }).join("");
+        const wa = settings.whatsapp || "";
+        if (wa) {
+          const href = /^https?:\/\//i.test(wa)
+            ? wa
+            : "https://wa.me/" + String(wa).replace(/[^\d]/g, "");
+          html += '<a href="' + href + '" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i></a>';
+        }
+        socialEl.innerHTML = html;
+      }
+    } catch (_) {
+      /* keep defaults */
+    }
+  </script>
+</body>
+</html>

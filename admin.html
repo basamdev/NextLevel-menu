@@ -1,0 +1,2259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050505" />
+  <title>Admin | Next Level</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <style>
+    :root {
+      --bg: #070505;
+      --bg2: #100808;
+      --panel: rgba(18, 10, 10, 0.94);
+      --side: #0c0707;
+      --red: #e10600;
+      --red-hot: #ff2a2a;
+      --text: #f7f2f2;
+      --muted: rgba(255, 242, 242, 0.58);
+      --line: rgba(225, 6, 0, 0.32);
+      --ok: #34d399;
+      --side-w: 268px;
+      --input-bg: rgba(255, 255, 255, 0.04);
+      --input-border: rgba(255, 255, 255, 0.1);
+      --card: rgba(16, 9, 9, 0.88);
+      --danger: #ff8f8f;
+      --top-bg: rgba(8, 4, 4, 0.78);
+      --glow: rgba(225, 6, 0, 0.2);
+      --neon: #ff2a2a;
+      --radius: 18px;
+      --radius-sm: 12px;
+      --shadow: 0 22px 56px rgba(0, 0, 0, 0.45);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    html[data-theme="light"] {
+      --bg: #f6f3f1;
+      --bg2: #efe9e6;
+      --panel: rgba(255, 255, 255, 0.97);
+      --side: #ffffff;
+      --text: #1a1212;
+      --muted: rgba(40, 20, 20, 0.58);
+      --line: rgba(225, 6, 0, 0.18);
+      --input-bg: #fff;
+      --input-border: rgba(40, 20, 20, 0.12);
+      --card: #fff;
+      --danger: #c62828;
+      --top-bg: rgba(255, 255, 255, 0.86);
+      --glow: rgba(225, 6, 0, 0.07);
+      --neon: #e10600;
+      --shadow: 0 16px 40px rgba(40, 10, 10, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: Manrope, system-ui, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse 55% 40% at 8% -5%, var(--glow), transparent 58%),
+        radial-gradient(ellipse 40% 30% at 100% 0%, rgba(225, 6, 0, 0.08), transparent 50%),
+        linear-gradient(165deg, var(--bg2), var(--bg) 55%, #050303);
+      transition: background 0.3s ease, color 0.2s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+    html[dir="rtl"] body { font-family: Manrope, "Segoe UI", Tahoma, sans-serif; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; border: 0; background: none; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    ::selection { background: rgba(225, 6, 0, 0.35); color: #fff; }
+
+    .login-wrap {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 1.25rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .login-wrap::before {
+      content: "";
+      position: absolute;
+      width: 520px; height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(225, 6, 0, 0.22), transparent 68%);
+      top: -12%; left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+      animation: pulseGlow 5s ease-in-out infinite;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.7; transform: translateX(-50%) scale(1); }
+      50% { opacity: 1; transform: translateX(-50%) scale(1.08); }
+    }
+    .login-card, .modal, .panel-box {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+    .login-card {
+      width: min(420px, 100%);
+      padding: 2.15rem 1.85rem 1.85rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+      animation: fadeUp 0.55s var(--ease) both;
+    }
+    .login-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--red-hot), transparent);
+    }
+    .login-card img {
+      width: 96px;
+      margin: 0 auto 1.1rem;
+      filter: drop-shadow(0 0 22px rgba(225, 6, 0, 0.4));
+    }
+    .login-card h1 {
+      font-family: Orbitron, sans-serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.14em;
+      margin-bottom: 0.4rem;
+    }
+    .login-card > p { color: var(--muted); font-size: 0.88rem; margin-bottom: 1.4rem; }
+    .field { text-align: left; margin-bottom: 0.85rem; }
+    .field label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 0.78rem 0.9rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--input-border);
+      background: var(--input-bg);
+      outline: none;
+      color: var(--text);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .field textarea { min-height: 78px; resize: vertical; line-height: 1.45; }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: rgba(255, 60, 60, 0.85);
+      box-shadow: 0 0 0 3px rgba(225, 6, 0, 0.16);
+      background: rgba(225, 6, 0, 0.04);
+    }
+    .hint { font-size: 0.72rem; color: var(--muted); margin-top: 0.3rem; line-height: 1.4; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.78rem 1.05rem;
+      border-radius: 13px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      transition: transform 0.18s var(--ease), filter 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(135deg, #7a0000 0%, var(--red) 48%, var(--red-hot));
+      border: 1px solid rgba(255, 130, 130, 0.4);
+      box-shadow: 0 8px 24px rgba(225, 6, 0, 0.28);
+      width: 100%;
+      color: #fff;
+    }
+    .btn-primary:hover { filter: brightness(1.08); box-shadow: 0 10px 28px rgba(225, 6, 0, 0.38); }
+    .btn-ghost {
+      border: 1px solid rgba(225, 6, 0, 0.4);
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .btn-ghost:hover { background: rgba(225, 6, 0, 0.16); }
+    .btn-danger {
+      border: 1px solid rgba(255, 80, 80, 0.45);
+      color: var(--danger);
+    }
+    .btn-danger:hover { background: rgba(225, 6, 0, 0.16); }
+    .btn-sm { padding: 0.48rem 0.78rem; font-size: 0.8rem; border-radius: 10px; }
+    .btn-block { width: 100%; }
+    .error { color: #ff7b7b; font-size: 0.82rem; margin-top: 0.65rem; min-height: 1.2em; }
+
+    .app { display: none; min-height: 100vh; }
+    .app.is-on { display: block; animation: fadeUp 0.4s var(--ease) both; }
+
+    .shell {
+      display: grid;
+      grid-template-columns: var(--side-w) 1fr;
+      min-height: 100vh;
+    }
+
+    .side {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background:
+        linear-gradient(180deg, rgba(225, 6, 0, 0.06), transparent 28%),
+        var(--side);
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      padding: 1.05rem 0.9rem;
+      z-index: 30;
+    }
+    .side-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.45rem 0.55rem 1.05rem;
+      border-bottom: 1px solid rgba(225, 6, 0, 0.22);
+      margin-bottom: 0.95rem;
+      cursor: pointer;
+      border-radius: 12px;
+      transition: background 0.2s ease;
+    }
+    .side-brand:hover { background: rgba(225, 6, 0, 0.08); }
+    .side-brand img {
+      width: 46px; height: 46px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 12px rgba(225, 6, 0, 0.35));
+    }
+    .side-brand strong {
+      font-family: Orbitron, sans-serif;
+      letter-spacing: 0.09em;
+      font-size: 0.8rem;
+      display: block;
+    }
+    .side-brand small { color: var(--muted); font-size: 0.7rem; font-weight: 500; }
+
+    .nav-list { display: flex; flex-direction: column; gap: 0.28rem; flex: 1; }
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.78rem 0.9rem;
+      border-radius: 13px;
+      color: var(--muted);
+      border: 1px solid transparent;
+      text-align: left;
+      width: 100%;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: 0.2s var(--ease);
+      position: relative;
+    }
+    .nav-btn i {
+      width: 1.35rem;
+      height: 1.35rem;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 0.78rem;
+      transition: 0.2s ease;
+    }
+    .nav-btn:hover {
+      color: var(--text);
+      background: rgba(225, 6, 0, 0.1);
+    }
+    .nav-btn:hover i { background: rgba(225, 6, 0, 0.18); color: var(--neon); }
+    .nav-btn.active {
+      color: #fff;
+      border-color: rgba(255, 60, 60, 0.55);
+      background: linear-gradient(135deg, rgba(225, 6, 0, 0.28), rgba(225, 6, 0, 0.12));
+      box-shadow: 0 8px 22px rgba(225, 6, 0, 0.15);
+    }
+    .nav-btn.active::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 18%; bottom: 18%;
+      width: 3px;
+      border-radius: 0 4px 4px 0;
+      background: var(--neon);
+      box-shadow: 0 0 10px rgba(255, 42, 42, 0.7);
+    }
+    html[dir="rtl"] .nav-btn.active::before {
+      left: auto; right: 0;
+      border-radius: 4px 0 0 4px;
+    }
+    .nav-btn.active i {
+      background: rgba(225, 6, 0, 0.3);
+      color: #fff;
+    }
+    .side-foot {
+      border-top: 1px solid rgba(225, 6, 0, 0.22);
+      padding-top: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .main { min-width: 0; }
+    .top {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      padding: 0.95rem clamp(0.9rem, 2vw, 1.5rem);
+      background: var(--top-bg);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(18px) saturate(1.2);
+    }
+    .top h1 {
+      font-family: Orbitron, sans-serif;
+      font-size: clamp(0.82rem, 1.6vw, 0.98rem);
+      letter-spacing: 0.12em;
+    }
+    .top-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+    .burger {
+      display: none;
+      width: 42px; height: 42px;
+      border-radius: 12px;
+      border: 1px solid rgba(225, 6, 0, 0.4);
+      align-items: center;
+      justify-content: center;
+      background: var(--input-bg);
+    }
+
+    .wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 1.25rem clamp(0.9rem, 2vw, 1.5rem) 2.4rem;
+    }
+    .page { display: none; }
+    .page.active {
+      display: block;
+      animation: fadeUp 0.35s var(--ease) both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1rem 1.05rem;
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.22s var(--ease), border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .stat::after {
+      content: "";
+      position: absolute;
+      inset: auto -20% -40% auto;
+      width: 90px; height: 90px;
+      border-radius: 50%;
+      background: rgba(225, 6, 0, 0.08);
+      pointer-events: none;
+    }
+    .stat:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 60, 60, 0.5);
+      box-shadow: 0 14px 30px rgba(225, 6, 0, 0.1);
+    }
+    .stat-ico {
+      width: 42px; height: 42px;
+      border-radius: 12px;
+      display: grid; place-items: center;
+      background: linear-gradient(145deg, rgba(225, 6, 0, 0.28), rgba(225, 6, 0, 0.08));
+      border: 1px solid rgba(255, 60, 60, 0.35);
+      color: var(--neon);
+      flex-shrink: 0;
+      font-size: 0.95rem;
+    }
+    .stat .label {
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 0.2rem;
+    }
+    .stat .value {
+      font-family: Orbitron, sans-serif;
+      font-size: 1.3rem;
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      padding: 0.85rem 1rem;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+    .toolbar h2 { font-size: 1.05rem; font-weight: 800; }
+    .toolbar-left { display: flex; gap: 0.55rem; flex-wrap: wrap; align-items: center; flex: 1; }
+    .search-mini {
+      min-width: min(250px, 100%);
+      padding: 0.62rem 0.85rem;
+      border-radius: 11px;
+      border: 1px solid var(--input-border);
+      background: var(--input-bg);
+      outline: none;
+      color: var(--text);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .search-mini:focus {
+      border-color: rgba(255, 60, 60, 0.8);
+      box-shadow: 0 0 0 3px rgba(225, 6, 0, 0.12);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s var(--ease), box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 60, 60, 0.55);
+      box-shadow: 0 18px 36px rgba(225, 6, 0, 0.12);
+    }
+    .card-img {
+      aspect-ratio: 16 / 10;
+      background: #120808;
+      overflow: hidden;
+      position: relative;
+    }
+    .card-img::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 40%;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.45));
+      pointer-events: none;
+      opacity: 0.7;
+    }
+    .card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s var(--ease); }
+    .card:hover .card-img img { transform: scale(1.06); }
+    .card-img .emoji-big {
+      height: 100%; display: grid; place-items: center; font-size: 2.5rem;
+      background: linear-gradient(160deg, rgba(48, 10, 10, 0.9), rgba(8, 4, 4, 0.95));
+      color: var(--neon);
+    }
+    .card-body { padding: 0.95rem 1rem 1rem; display: flex; flex-direction: column; gap: 0.32rem; flex: 1; }
+    .card-body h3 { font-size: 0.98rem; line-height: 1.3; font-weight: 800; }
+    .meta { color: var(--muted); font-size: 0.78rem; }
+    .card-desc-line {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      line-height: 1.4;
+      opacity: 0.9;
+    }
+    .price {
+      font-family: Orbitron, sans-serif;
+      color: var(--neon);
+      font-size: 0.88rem;
+      margin-top: 0.15rem;
+    }
+    .badge {
+      display: inline-block; width: fit-content;
+      font-size: 0.62rem; font-weight: 700;
+      padding: 0.2rem 0.5rem; border-radius: 999px;
+      letter-spacing: 0.04em;
+      background: rgba(225, 6, 0, 0.22);
+      border: 1px solid rgba(255, 80, 80, 0.4);
+    }
+    .badge.off { opacity: 0.55; }
+    .status-dot {
+      display: inline-flex; align-items: center; gap: 0.38rem;
+      font-size: 0.74rem; color: var(--muted); font-weight: 600;
+    }
+    .status-dot::before {
+      content: "";
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 8px rgba(52, 211, 153, 0.55);
+    }
+    .status-dot.is-off::before { background: #777; box-shadow: none; }
+    .row-actions {
+      display: flex; gap: 0.4rem;
+      margin-top: auto; padding-top: 0.7rem;
+      flex-wrap: wrap;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    html[data-theme="light"] .row-actions { border-top-color: rgba(0, 0, 0, 0.06); }
+
+    .settings-grid {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: 1.25fr 0.75fr;
+    }
+    .panel-box { padding: 1.25rem 1.3rem; }
+    .panel-box h3 {
+      font-family: Orbitron, sans-serif;
+      letter-spacing: 0.08em;
+      font-size: 0.82rem;
+      margin-bottom: 1.05rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .panel-box h3 i { color: var(--neon); }
+    .lang-group {
+      padding: 0.85rem 0.9rem 0.35rem;
+      border-radius: 14px;
+      border: 1px dashed rgba(225, 6, 0, 0.28);
+      background: rgba(225, 6, 0, 0.04);
+      margin-bottom: 0.15rem;
+    }
+    .lang-group-title {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--neon);
+      margin-bottom: 0.65rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .checks { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+    .checks label {
+      display: flex; gap: 0.45rem; align-items: center;
+      font-size: 0.85rem; color: var(--muted);
+      padding: 0.35rem 0.55rem;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .checks label:hover { border-color: var(--line); color: var(--text); }
+    .time-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0.45rem;
+    }
+    .time-row select {
+      width: 100%;
+      min-width: 0;
+      appearance: none;
+      background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+      background-position: calc(100% - 14px) calc(50% - 2px), calc(100% - 9px) calc(50% - 2px);
+      background-size: 5px 5px, 5px 5px;
+      background-repeat: no-repeat;
+      padding-right: 1.6rem;
+    }
+    html[dir="rtl"] .time-row select {
+      background-position: 14px calc(50% - 2px), 9px calc(50% - 2px);
+      padding-right: 0.85rem;
+      padding-left: 1.6rem;
+    }
+    .hours-preview {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem 1rem;
+      margin: 0.35rem 0 1rem;
+      padding: 1rem 1.1rem;
+      border-radius: 14px;
+      border: 1px solid rgba(225, 6, 0, 0.35);
+      background: linear-gradient(135deg, rgba(225, 6, 0, 0.14), rgba(0, 0, 0, 0.12));
+    }
+    .hours-preview .hp-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      min-width: 110px;
+    }
+    .hours-preview .hp-item span {
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .hours-preview .hp-item strong {
+      font-family: Orbitron, sans-serif;
+      font-size: 0.98rem;
+      letter-spacing: 0.04em;
+      color: var(--neon);
+    }
+    .hours-preview .hp-arrow { color: var(--muted); font-size: 1.1rem; }
+    .sort-pill {
+      display: inline-block;
+      margin-top: 0.3rem;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--neon);
+      border: 1px solid rgba(255, 31, 31, 0.4);
+      background: rgba(225, 6, 0, 0.12);
+    }
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 50;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(6px);
+      display: none; place-items: center; padding: 1rem;
+    }
+    .modal-bg.open { display: grid; }
+    .modal {
+      width: min(580px, 100%);
+      max-height: min(92vh, 920px);
+      overflow: auto;
+      padding: 0;
+      animation: fadeUp 0.3s var(--ease) both;
+    }
+    .modal h3 {
+      font-family: Orbitron, sans-serif;
+      letter-spacing: 0.08em;
+      font-size: 0.92rem;
+      padding: 1.15rem 1.25rem 0.95rem;
+      border-bottom: 1px solid var(--line);
+      margin: 0;
+      position: sticky;
+      top: 0;
+      background: var(--panel);
+      z-index: 2;
+    }
+    .modal form, .modal > .form-grid { padding: 1.1rem 1.25rem 0.25rem; }
+    .form-grid { display: grid; gap: 0.15rem; }
+    .form-grid.two { grid-template-columns: 1fr 1fr; gap: 0.65rem; }
+    .form-grid.two .field { margin-bottom: 0.85rem; }
+    .preview {
+      width: 100%; height: 148px; border-radius: 14px; object-fit: cover;
+      background: #120808; border: 1px dashed rgba(225, 6, 0, 0.35);
+    }
+    .modal-actions {
+      display: flex; justify-content: flex-end; gap: 0.5rem;
+      padding: 1rem 1.25rem 1.2rem;
+      border-top: 1px solid var(--line);
+      position: sticky;
+      bottom: 0;
+      background: var(--panel);
+      margin-top: 0.5rem;
+    }
+    .nav-section {
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0.55rem 0.9rem 0.3rem;
+      margin-top: 0.4rem;
+      font-weight: 700;
+    }
+    .loading-veil {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: none;
+      place-items: center;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(5px);
+    }
+    .loading-veil.is-on { display: grid; }
+    .loading-veil .spinner {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, 0.12);
+      border-top-color: var(--neon);
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .toast {
+      position: fixed; bottom: 1.2rem; left: 50%;
+      transform: translateX(-50%) translateY(120%);
+      background: var(--panel);
+      border: 1px solid var(--line);
+      color: var(--text);
+      padding: 0.8rem 1.2rem;
+      border-radius: 14px;
+      z-index: 95;
+      font-size: 0.85rem;
+      font-weight: 600;
+      max-width: min(92vw, 480px);
+      text-align: center;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      white-space: normal;
+      line-height: 1.35;
+      transition: transform 0.28s var(--ease), opacity 0.28s ease;
+      pointer-events: none;
+    }
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+    .user-chip {
+      display: none;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--input-bg);
+      font-size: 0.72rem;
+      color: var(--muted);
+      max-width: 190px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+    @media (min-width: 900px) {
+      .user-chip { display: inline-flex; }
+    }
+    .cloud-banner {
+      display: none;
+      margin-bottom: 1rem;
+      padding: 0.95rem 1.05rem;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 180, 60, 0.5);
+      background: rgba(255, 160, 40, 0.1);
+      color: var(--text);
+      font-size: 0.85rem;
+      line-height: 1.45;
+    }
+    .cloud-banner.is-on { display: block; }
+    .cloud-banner strong { color: #ffb84d; }
+    .cloud-banner a { color: var(--neon); text-decoration: underline; }
+    .login-hint {
+      margin-top: 0.95rem;
+      font-size: 0.72rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .login-hint code {
+      display: inline-block;
+      margin-top: 0.25rem;
+      padding: 0.2rem 0.45rem;
+      border-radius: 6px;
+      background: rgba(225, 6, 0, 0.1);
+      border: 1px solid rgba(225, 6, 0, 0.2);
+      font-size: 0.68rem;
+    }
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 2.6rem 1.2rem;
+      border: 1px dashed var(--line);
+      border-radius: 16px;
+      grid-column: 1 / -1;
+      background: rgba(225, 6, 0, 0.03);
+      font-weight: 600;
+    }
+    .side-backdrop {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(0, 0, 0, 0.58);
+      backdrop-filter: blur(2px);
+      z-index: 25;
+    }
+    .side-backdrop.open { display: block; }
+
+    .top-tools { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+    .icon-tool {
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--input-bg);
+      display: inline-flex; align-items: center; justify-content: center;
+      color: var(--text);
+      transition: 0.18s ease;
+    }
+    .icon-tool:hover { background: rgba(225, 6, 0, 0.14); color: var(--neon); }
+    .lang-switch {
+      display: inline-flex;
+      gap: 0.15rem;
+      padding: 0.22rem;
+      border-radius: 13px;
+      border: 1px solid var(--line);
+      background: var(--input-bg);
+    }
+    .lang-switch button {
+      padding: 0.42rem 0.58rem;
+      border-radius: 10px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: 0.18s ease;
+    }
+    .lang-switch button img { width: 16px; height: 12px; object-fit: cover; border-radius: 2px; }
+    .lang-switch button.active {
+      background: rgba(225, 6, 0, 0.24);
+      color: var(--text);
+      box-shadow: 0 0 12px rgba(225, 6, 0, 0.18);
+    }
+    html[data-theme="light"] .login-card,
+    html[data-theme="light"] .modal,
+    html[data-theme="light"] .panel-box {
+      box-shadow: 0 14px 36px rgba(40, 10, 10, 0.08);
+    }
+    html[data-theme="light"] .card-img .emoji-big {
+      background: linear-gradient(160deg, #ffe8e8, #f5f0ef);
+    }
+    html[data-theme="light"] .preview { background: #f0eaea; }
+    html[data-theme="light"] .nav-btn:hover { color: var(--text); }
+    html[data-theme="light"] .nav-btn.active { color: var(--text); }
+    html[dir="rtl"] .side { border-right: 0; border-left: 1px solid var(--line); }
+    html[dir="rtl"] .field { text-align: right; }
+    html[dir="rtl"] .nav-btn { text-align: right; }
+    @media (max-width: 860px) {
+      html[dir="rtl"] .side {
+        left: auto; right: 0;
+        transform: translateX(105%);
+      }
+      html[dir="rtl"] .side.open { transform: translateX(0); }
+    }
+
+    @media (max-width: 980px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .settings-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 860px) {
+      .shell { grid-template-columns: 1fr; }
+      .burger { display: inline-flex; }
+      .side {
+        position: fixed;
+        left: 0; top: 0;
+        transform: translateX(-105%);
+        transition: transform 0.28s var(--ease);
+        width: min(292px, 88vw);
+        box-shadow: 12px 0 40px rgba(0, 0, 0, 0.35);
+      }
+      .side.open { transform: translateX(0); }
+    }
+    @media (max-width: 640px) {
+      .form-grid.two { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: 1fr 1fr; gap: 0.65rem; }
+      .stat { padding: 0.85rem; }
+      .stat-ico { width: 36px; height: 36px; font-size: 0.85rem; }
+      .stat .value { font-size: 1.1rem; }
+      .toolbar { padding: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-wrap" id="loginScreen">
+    <div class="login-card">
+      <img src="images/nextlevel.png" alt="Next Level" />
+      <h1 data-i18n="adminPanel">ADMIN PANEL</h1>
+      <p>Next Level Game Center</p>
+      <form id="loginForm">
+        <div class="field">
+          <label data-i18n="email">Email</label>
+          <input type="email" id="email" autocomplete="username" required placeholder="admin@example.com" />
+        </div>
+        <div class="field">
+          <label data-i18n="password">Password</label>
+          <input type="password" id="password" autocomplete="current-password" required />
+        </div>
+        <button class="btn btn-primary" type="submit" data-i18n="login">Login</button>
+        <div class="error" id="loginError"></div>
+      </form>
+      <p class="login-hint">Open via XAMPP:<br><code>http://localhost/NextLevel-menu/admin.html</code></p>
+    </div>
+  </div>
+
+  <div class="app" id="app">
+    <div class="side-backdrop" id="sideBackdrop"></div>
+    <div class="shell">
+      <aside class="side" id="sideNav">
+        <div class="side-brand" id="adminBrand" role="link" tabindex="0" title="Click: Menu · Double-click: Home">
+          <img src="images/nextlevel.png" alt="" />
+          <div>
+            <strong>NEXT <span style="color:#ff1f1f">LEVEL</span></strong>
+            <small data-i18n="adminPanelShort">Admin Panel</small>
+          </div>
+        </div>
+
+        <nav class="nav-list">
+          <div class="nav-section" data-i18n="navManage">Manage</div>
+          <button class="nav-btn active" type="button" data-page="items"><i class="fa-solid fa-burger"></i> <span data-i18n="navItems">Manage Items</span></button>
+          <button class="nav-btn" type="button" data-page="categories"><i class="fa-solid fa-layer-group"></i> <span data-i18n="navCategories">Manage Categories</span></button>
+          <button class="nav-btn" type="button" data-page="offers"><i class="fa-solid fa-tags"></i> <span data-i18n="navOffers">Manage Offers</span></button>
+          <div class="nav-section" data-i18n="navSystem">System</div>
+          <button class="nav-btn" type="button" data-page="settings"><i class="fa-solid fa-gear"></i> <span data-i18n="navSettings">Settings</span></button>
+        </nav>
+
+        <div class="side-foot">
+          <a class="btn btn-ghost btn-sm btn-block" href="menu.html" target="_blank"><i class="fa-solid fa-eye"></i> <span data-i18n="viewMenu">View Menu</span></a>
+          <button class="btn btn-ghost btn-sm btn-block" id="logoutBtn" type="button"><i class="fa-solid fa-right-from-bracket"></i> <span data-i18n="logout">Logout</span></button>
+        </div>
+      </aside>
+
+      <div class="main">
+        <header class="top">
+          <div style="display:flex;align-items:center;gap:.65rem">
+            <button class="burger" id="burgerBtn" type="button" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+            <h1 id="pageTitle" data-i18n="titleItems">MANAGE ITEMS</h1>
+          </div>
+          <div class="top-actions top-tools">
+            <div class="lang-switch" id="appLangSwitch">
+              <button type="button" data-set-lang="en" class="active"><img src="images/flags/uk.svg" alt="" /> EN</button>
+              <button type="button" data-set-lang="ar"><img src="images/flags/iraq.svg" alt="" /> AR</button>
+              <button type="button" data-set-lang="ku"><img src="images/flags/kurdistan.svg" alt="" /> KU</button>
+            </div>
+            <button class="icon-tool" id="themeBtn" type="button" aria-label="Theme" title="Light / Dark"><i class="fa-solid fa-sun"></i></button>
+            <span class="user-chip" id="userEmail"></span>
+          </div>
+        </header>
+
+        <div class="wrap">
+          <div class="cloud-banner" id="cloudBanner" role="alert"></div>
+          <div class="stats" id="statsBar">
+            <div class="stat">
+              <div class="stat-ico"><i class="fa-solid fa-burger"></i></div>
+              <div>
+                <div class="label" data-i18n="statItems">Items</div>
+                <div class="value" id="statItems">0</div>
+              </div>
+            </div>
+            <div class="stat">
+              <div class="stat-ico"><i class="fa-solid fa-layer-group"></i></div>
+              <div>
+                <div class="label" data-i18n="statCategories">Categories</div>
+                <div class="value" id="statCats">0</div>
+              </div>
+            </div>
+            <div class="stat">
+              <div class="stat-ico"><i class="fa-solid fa-tags"></i></div>
+              <div>
+                <div class="label" data-i18n="statOffers">Offers</div>
+                <div class="value" id="statOffers">0</div>
+              </div>
+            </div>
+            <div class="stat">
+              <div class="stat-ico"><i class="fa-solid fa-bolt"></i></div>
+              <div>
+                <div class="label" data-i18n="statActiveOffers">Active offers</div>
+                <div class="value" id="statActiveOffers">0</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ITEMS -->
+          <section class="page active" id="page-items">
+            <div class="toolbar">
+              <div class="toolbar-left">
+                <input class="search-mini" id="itemSearch" type="search" data-i18n-placeholder="searchItems" placeholder="Search items..." />
+                <select class="search-mini" id="itemFilterCat" style="min-width:150px">
+                  <option value="" data-i18n="allCategories">All categories</option>
+                </select>
+              </div>
+              <button class="btn btn-primary btn-sm" id="addItemBtn" type="button" style="width:auto"><i class="fa-solid fa-plus"></i> <span data-i18n="addItem">Add Item</span></button>
+            </div>
+            <div class="grid" id="itemsGrid"></div>
+          </section>
+
+          <!-- CATEGORIES -->
+          <section class="page" id="page-categories">
+            <div class="toolbar">
+              <div>
+                <h2 data-i18n="categories">Categories</h2>
+                <p class="hint" data-i18n="catsHint">Upload image, edit, delete, and sort 0, 1, 2… (lower = first)</p>
+              </div>
+              <button class="btn btn-primary btn-sm" id="addCatBtn" type="button" style="width:auto"><i class="fa-solid fa-plus"></i> <span data-i18n="addCategory">Add Category</span></button>
+            </div>
+            <div class="grid" id="catsGrid"></div>
+          </section>
+
+          <!-- OFFERS -->
+          <section class="page" id="page-offers">
+            <div class="toolbar">
+              <div>
+                <h2 data-i18n="offersPromos">Showcase &amp; Offers</h2>
+                <p class="hint" data-i18n="offersHint">Title shows on the menu frame — add offers or image slides, sort 0, 1, 2…</p>
+              </div>
+              <button class="btn btn-primary btn-sm" id="addOfferBtn" type="button" style="width:auto"><i class="fa-solid fa-plus"></i> <span data-i18n="addOffer">Add Offer</span></button>
+            </div>
+            <form class="panel-box" id="showcaseForm" style="margin-bottom:1rem">
+              <h3><i class="fa-solid fa-heading"></i> <span data-i18n="showcaseTitle">Menu frame title</span></h3>
+              <p class="hint" data-i18n="showcaseHint" style="margin-bottom:.75rem">Example: HOT OFFERS — or any name for images / promos</p>
+              <div class="field"><label data-i18n="titleEn">Title (EN) *</label><input id="showTitleEn" required placeholder="HOT OFFERS" /></div>
+              <div class="form-grid two">
+                <div class="field"><label data-i18n="titleAr">Title (AR)</label><input id="showTitleAr" /></div>
+                <div class="field"><label data-i18n="titleKu">Title (KU)</label><input id="showTitleKu" /></div>
+              </div>
+              <button class="btn btn-primary btn-sm" type="submit" style="width:auto;margin-top:.35rem" data-i18n="saveShowcase">Save Title</button>
+            </form>
+            <div class="grid" id="offersGrid"></div>
+          </section>
+
+          <!-- SETTINGS -->
+          <section class="page" id="page-settings">
+            <div class="settings-grid">
+              <form class="panel-box" id="settingsForm">
+                <h3><i class="fa-solid fa-store"></i> <span data-i18n="venue">Venue</span></h3>
+                <div class="field"><label data-i18n="nameEn">Name (EN) *</label><input id="setNameEn" required /></div>
+                <div class="form-grid two">
+                  <div class="field"><label data-i18n="nameAr">Name (AR)</label><input id="setNameAr" /></div>
+                  <div class="field"><label data-i18n="nameKu">Name (KU)</label><input id="setNameKu" /></div>
+                </div>
+                <div class="form-grid two">
+                  <div class="field"><label data-i18n="phone">Phone</label><input id="setPhone" placeholder="+964 ..." /></div>
+                  <div class="field"><label data-i18n="whatsapp">WhatsApp</label><input id="setWhatsapp" placeholder="+964... or https://wa.me/..." /></div>
+                </div>
+                <div class="form-grid two">
+                  <div class="field"><label data-i18n="locationName">Location name</label><input id="setLocationName" placeholder="e.g. Empire World, Erbil" /></div>
+                  <div class="field"><label data-i18n="currency">Currency</label><input id="setCurrency" value="IQD" /></div>
+                </div>
+                <div class="field"><label data-i18n="googleMaps">Google Maps link</label><input id="setGoogleMaps" placeholder="https://maps.google.com/..." /></div>
+                <div class="field"><label data-i18n="address">Address</label><input id="setAddress" /></div>
+                <div class="field">
+                  <label data-i18n="defaultLang">Default language</label>
+                  <select id="setLang">
+                    <option value="en">English</option>
+                    <option value="ar">Arabic</option>
+                    <option value="ku">Kurdish</option>
+                  </select>
+                </div>
+
+                <h3 style="margin-top:1.2rem"><i class="fa-solid fa-clock"></i> <span data-i18n="hoursTitle">Opening Hours</span></h3>
+                <div class="hours-preview" id="hoursPreview" aria-live="polite">
+                  <div class="hp-item">
+                    <span data-i18n="openTime">Open time</span>
+                    <strong id="hoursPreviewOpen">4:00 PM</strong>
+                  </div>
+                  <div class="hp-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></div>
+                  <div class="hp-item">
+                    <span data-i18n="closeTime">Close time</span>
+                    <strong id="hoursPreviewClose">2:00 AM</strong>
+                  </div>
+                </div>
+                <div class="form-grid two">
+                  <div class="field">
+                    <label data-i18n="openTime">Open time</label>
+                    <div class="time-row">
+                      <select id="setOpenHour" aria-label="Open hour"></select>
+                      <select id="setOpenMin" aria-label="Open minute"></select>
+                      <select id="setOpenAmpm" aria-label="Open AM/PM">
+                        <option value="AM">AM</option>
+                        <option value="PM">PM</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label data-i18n="closeTime">Close time</label>
+                    <div class="time-row">
+                      <select id="setCloseHour" aria-label="Close hour"></select>
+                      <select id="setCloseMin" aria-label="Close minute"></select>
+                      <select id="setCloseAmpm" aria-label="Close AM/PM">
+                        <option value="AM">AM</option>
+                        <option value="PM">PM</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+                <p class="hint" data-i18n="hoursHint" style="margin-bottom:.75rem">12-hour clock — overnight ok (e.g. 4:00 PM → 2:00 AM)</p>
+                <div class="checks" id="setOpenDays" style="margin-bottom:1rem">
+                  <label><input type="checkbox" value="0" checked /> <span data-i18n="day0">Sun</span></label>
+                  <label><input type="checkbox" value="1" checked /> <span data-i18n="day1">Mon</span></label>
+                  <label><input type="checkbox" value="2" checked /> <span data-i18n="day2">Tue</span></label>
+                  <label><input type="checkbox" value="3" checked /> <span data-i18n="day3">Wed</span></label>
+                  <label><input type="checkbox" value="4" checked /> <span data-i18n="day4">Thu</span></label>
+                  <label><input type="checkbox" value="5" checked /> <span data-i18n="day5">Fri</span></label>
+                  <label><input type="checkbox" value="6" checked /> <span data-i18n="day6">Sat</span></label>
+                </div>
+
+                <h3 style="margin-top:.6rem"><i class="fa-solid fa-share-nodes"></i> <span data-i18n="socialTitle">Social Media</span></h3>
+                <div class="form-grid two">
+                  <div class="field"><label>Instagram</label><input id="setIg" placeholder="https://instagram.com/..." /></div>
+                  <div class="field"><label>Facebook</label><input id="setFb" placeholder="https://facebook.com/..." /></div>
+                  <div class="field"><label>TikTok</label><input id="setTt" placeholder="https://tiktok.com/@..." /></div>
+                  <div class="field"><label>YouTube</label><input id="setYt" placeholder="https://youtube.com/..." /></div>
+                  <div class="field"><label>Snapchat</label><input id="setSn" placeholder="https://snapchat.com/add/..." /></div>
+                </div>
+
+                <div class="field"><label data-i18n="internalNote">Internal note</label><textarea id="setNote" data-i18n-placeholder="notePh" placeholder="Staff-only note..."></textarea></div>
+                <div class="checks" style="margin-bottom:1rem">
+                  <label><input type="checkbox" id="setShowOffers" checked /> <span data-i18n="showOffers">Show offers on menu</span></label>
+                  <label><input type="checkbox" id="setCartEnabled" checked /> <span data-i18n="enableCart">Enable cart</span></label>
+                </div>
+                <button class="btn btn-primary" type="submit" style="width:auto" data-i18n="saveSettings">Save Settings</button>
+              </form>
+
+              <div>
+                <div class="panel-box" style="margin-bottom:1rem">
+                  <h3><i class="fa-solid fa-cloud-arrow-up"></i> <span data-i18n="data">Data</span></h3>
+                  <p class="meta" style="margin-bottom:.85rem" data-i18n="seedHint">Import seed menu from data/menu.json into Firestore.</p>
+                  <button class="btn btn-ghost btn-sm" id="seedBtn" type="button"><i class="fa-solid fa-database"></i> <span data-i18n="seedCloud">Seed Cloud</span></button>
+                </div>
+                <div class="panel-box">
+                  <h3><i class="fa-solid fa-shield-halved"></i> <span data-i18n="account">Account</span></h3>
+                  <p class="meta" id="settingsAccount">—</p>
+                  <p class="hint" style="margin-top:.75rem" data-i18n="passwordHint">Update password from Firebase Console → Authentication.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Item modal -->
+  <div class="modal-bg" id="itemModalBg">
+    <div class="modal">
+      <h3 id="itemModalTitle" data-i18n="addItem">Add Item</h3>
+      <form id="itemForm" class="form-grid">
+        <input type="hidden" id="itemId" />
+        <div class="field"><label data-i18n="nameEn">Name (EN) *</label><input id="itemNameEn" required /></div>
+        <div class="form-grid two">
+          <div class="field"><label data-i18n="nameAr">Name (AR)</label><input id="itemNameAr" /></div>
+          <div class="field"><label data-i18n="nameKu">Name (KU)</label><input id="itemNameKu" /></div>
+        </div>
+        <div class="lang-group">
+          <div class="lang-group-title"><i class="fa-solid fa-align-left"></i> <span data-i18n="descGroup">Description (EN / AR / KU)</span></div>
+          <div class="field"><label data-i18n="descEn">Description (EN)</label><textarea id="itemDescEn" rows="2" placeholder="Short item description in English"></textarea></div>
+          <div class="form-grid two">
+            <div class="field"><label data-i18n="descAr">Description (AR)</label><textarea id="itemDescAr" rows="2" dir="rtl"></textarea></div>
+            <div class="field"><label data-i18n="descKu">Description (KU)</label><textarea id="itemDescKu" rows="2" dir="rtl"></textarea></div>
+          </div>
+        </div>
+        <div class="form-grid two">
+          <div class="field"><label data-i18n="category">Category *</label><select id="itemCat" required></select></div>
+          <div class="field"><label data-i18n="price">Price (IQD) *</label><input id="itemPrice" type="number" min="0" step="100" required /></div>
+        </div>
+        <div class="form-grid two">
+          <div class="field">
+            <label data-i18n="badge">Badge</label>
+            <select id="itemBadge">
+              <option value="none" data-i18n="none">None</option>
+              <option value="BEST SELLER">BEST SELLER</option>
+              <option value="NEW">NEW</option>
+              <option value="POPULAR">POPULAR</option>
+            </select>
+          </div>
+          <div class="field"><label data-i18n="rating">Rating (1-5)</label><input id="itemRating" type="number" min="1" max="5" value="5" /></div>
+        </div>
+        <div class="checks">
+          <label><input type="checkbox" id="itemPopular" /> <span data-i18n="popular">Popular</span></label>
+          <label><input type="checkbox" id="itemAvailable" checked /> <span data-i18n="available">Available</span></label>
+        </div>
+        <div class="field">
+          <label data-i18n="imageUrl">Image URL</label>
+          <input id="itemImg" type="text" data-i18n-placeholder="imageUrlPh" placeholder="https://... or images/photo.jpg" />
+          <p class="hint" data-i18n="imageUrlHint">Works without Storage — paste a link or local path like images/food.jpg</p>
+        </div>
+        <div class="field">
+          <label data-i18n="imageUploadOptional">Choose image (phone / computer)</label>
+          <input type="file" id="itemFile" accept="image/*" />
+          <p class="hint" data-i18n="localUploadHint">Saved on this server — no Firebase Storage</p>
+        </div>
+        <img class="preview" id="itemPreview" alt="" />
+        <button class="btn btn-ghost btn-sm" type="button" id="itemClearImg" style="width:auto" data-i18n="removeImage">Remove image</button>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" type="button" data-close="itemModalBg" data-i18n="cancel">Cancel</button>
+          <button class="btn btn-primary" type="submit" style="width:auto" data-i18n="save">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Category modal -->
+  <div class="modal-bg" id="catModalBg">
+    <div class="modal">
+      <h3 id="catModalTitle" data-i18n="addCategory">Add Category</h3>
+      <form id="catForm" class="form-grid">
+        <input type="hidden" id="catId" />
+        <div class="field">
+          <label data-i18n="sortOrder">Sort (0, 1, 2…)</label>
+          <input id="catSort" type="number" min="0" step="1" value="0" />
+          <p class="hint" data-i18n="sortHint">0 shows first on the menu</p>
+        </div>
+        <div class="field"><label data-i18n="nameEn">Name (EN) *</label><input id="catNameEn" required /></div>
+        <div class="form-grid two">
+          <div class="field"><label data-i18n="nameAr">Name (AR)</label><input id="catNameAr" /></div>
+          <div class="field"><label data-i18n="nameKu">Name (KU)</label><input id="catNameKu" /></div>
+        </div>
+        <div class="field">
+          <label data-i18n="imageUrl">Image URL</label>
+          <input id="catImg" type="text" data-i18n-placeholder="imageUrlPh" placeholder="https://... or images/photo.jpg" />
+          <p class="hint" data-i18n="imageUrlHint">Works without Storage — paste a link or local path like images/food.jpg</p>
+        </div>
+        <div class="field">
+          <label data-i18n="imageUploadOptional">Choose image (phone / computer)</label>
+          <input type="file" id="catFile" accept="image/*" />
+          <p class="hint" data-i18n="localUploadHint">Saved on this server — no Firebase Storage</p>
+        </div>
+        <img class="preview" id="catPreview" alt="" />
+        <button class="btn btn-ghost btn-sm" type="button" id="catClearImg" style="width:auto" data-i18n="removeImage">Remove image</button>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" type="button" data-close="catModalBg" data-i18n="cancel">Cancel</button>
+          <button class="btn btn-primary" type="submit" style="width:auto" data-i18n="save">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Offer modal -->
+  <div class="modal-bg" id="offerModalBg">
+    <div class="modal">
+      <h3 id="offerModalTitle" data-i18n="addOffer">Add Offer</h3>
+      <form id="offerForm" class="form-grid">
+        <input type="hidden" id="offerId" />
+        <div class="field"><label data-i18n="titleEn">Title (EN) *</label><input id="offerTitleEn" required /></div>
+        <div class="form-grid two">
+          <div class="field"><label data-i18n="titleAr">Title (AR)</label><input id="offerTitleAr" /></div>
+          <div class="field"><label data-i18n="titleKu">Title (KU)</label><input id="offerTitleKu" /></div>
+        </div>
+        <div class="field"><label data-i18n="descEn">Description (EN)</label><textarea id="offerDescEn"></textarea></div>
+        <div class="form-grid two">
+          <div class="field"><label data-i18n="descAr">Description (AR)</label><textarea id="offerDescAr"></textarea></div>
+          <div class="field"><label data-i18n="descKu">Description (KU)</label><textarea id="offerDescKu"></textarea></div>
+        </div>
+        <div class="form-grid two">
+          <div class="field">
+            <label data-i18n="discountType">Discount type</label>
+            <select id="offerType">
+              <option value="percent" data-i18n="percent">Percent %</option>
+              <option value="fixed" data-i18n="fixedOff">Fixed IQD off</option>
+              <option value="text" data-i18n="textOnly">Promo text only</option>
+            </select>
+          </div>
+          <div class="field"><label data-i18n="discountValue">Discount value</label><input id="offerValue" type="number" min="0" value="0" /></div>
+        </div>
+        <div class="form-grid two">
+          <div class="field"><label data-i18n="badgeLabel">Badge label</label><input id="offerBadge" value="OFFER" /></div>
+          <div class="field">
+            <label data-i18n="sort">Sort (0, 1, 2…)</label>
+            <input id="offerSort" type="number" min="0" step="1" value="0" />
+            <p class="hint" data-i18n="sortHint">0 shows first on the menu</p>
+          </div>
+        </div>
+        <div class="field">
+          <label data-i18n="linkItem">Link to item (optional)</label>
+          <select id="offerProduct"><option value="" data-i18n="noneOption">— None —</option></select>
+        </div>
+        <div class="checks">
+          <label><input type="checkbox" id="offerActive" checked /> <span data-i18n="activeOnMenu">Active on menu</span></label>
+        </div>
+        <div class="field">
+          <label data-i18n="imageUrl">Image URL</label>
+          <input id="offerImg" type="text" data-i18n-placeholder="imageUrlPh" placeholder="https://... or images/photo.jpg" />
+          <p class="hint" data-i18n="imageUrlHint">Works without Storage — paste a link or local path like images/food.jpg</p>
+        </div>
+        <div class="field">
+          <label data-i18n="imageUploadOptional">Choose image (phone / computer)</label>
+          <input type="file" id="offerFile" accept="image/*" />
+          <p class="hint" data-i18n="localUploadHint">Saved on this server — no Firebase Storage</p>
+        </div>
+        <img class="preview" id="offerPreview" alt="" />
+        <button class="btn btn-ghost btn-sm" type="button" id="offerClearImg" style="width:auto" data-i18n="removeImage">Remove image</button>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" type="button" data-close="offerModalBg" data-i18n="cancel">Cancel</button>
+          <button class="btn btn-primary" type="submit" style="width:auto" data-i18n="save">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="loading-veil" id="loadingVeil" aria-hidden="true"><div class="spinner"></div></div>
+  <div class="toast" id="toast"></div>
+
+  <script type="module">
+    import {
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      signOut,
+    } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-auth.js";
+    import { auth, getFirestoreDatabaseId } from "./js/firebase.js";
+    import {
+      fetchMenu,
+      fetchOffers,
+      fetchSettings,
+      saveSettings,
+      saveCategory,
+      deleteCategory,
+      saveProduct,
+      deleteProduct,
+      saveOffer,
+      deleteOffer,
+      uploadImage,
+      seedFromJson,
+      to12Parts,
+      from12Parts,
+      formatOpenClose,
+    } from "./js/menu-store.js";
+    import { bindLogoNav } from "./js/logo-nav.js";
+    import {
+      getLang,
+      getTheme,
+      applyI18n,
+      applyTheme,
+      t as tr,
+    } from "./js/admin-i18n.js";
+
+    bindLogoNav(document.getElementById("adminBrand"), "menu.html", "index.html");
+
+    let lang = getLang();
+    let theme = getTheme();
+    let categories = [];
+    let products = [];
+    let offers = [];
+    let settings = null;
+    let currentPage = "items";
+
+    const pageTitleKeys = {
+      items: "titleItems",
+      categories: "titleCategories",
+      offers: "titleOffers",
+      settings: "titleSettings",
+    };
+
+    applyTheme(theme);
+    applyI18n(lang);
+
+    function t(key) {
+      return tr(lang, key);
+    }
+
+    function setLang(next) {
+      lang = next;
+      document.getElementById("pageTitle").setAttribute(
+        "data-i18n",
+        pageTitleKeys[currentPage] || "titleItems"
+      );
+      applyI18n(lang);
+      fillItemFilter();
+      fillOfferProductSelect();
+      renderItems();
+      renderCategories();
+      renderOffers();
+    }
+
+    function toggleTheme() {
+      theme = theme === "light" ? "dark" : "light";
+      applyTheme(theme);
+    }
+
+    document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        setLang(btn.getAttribute("data-set-lang"));
+      });
+    });
+    document.getElementById("themeBtn").addEventListener("click", toggleTheme);
+
+    const loginScreen = document.getElementById("loginScreen");
+    const app = document.getElementById("app");
+    const loginError = document.getElementById("loginError");
+    const toastEl = document.getElementById("toast");
+    const sideNav = document.getElementById("sideNav");
+    const sideBackdrop = document.getElementById("sideBackdrop");
+
+    function toast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toast._t);
+      const long = String(msg || "").length > 60;
+      toast._t = setTimeout(function () { toastEl.classList.remove("show"); }, long ? 5500 : 2600);
+    }
+
+    function setLoading(on) {
+      const veil = document.getElementById("loadingVeil");
+      if (!veil) return;
+      veil.classList.toggle("is-on", !!on);
+      veil.setAttribute("aria-hidden", on ? "false" : "true");
+    }
+
+    function authError(err) {
+      const code = err && err.code ? err.code : "";
+      if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found") {
+        return t("wrongPass");
+      }
+      if (code === "auth/too-many-requests") return t("tooMany");
+      return (err && err.message) || t("loginFailed");
+    }
+
+    function money(n) {
+      return Number(n || 0).toLocaleString("en-US") + " IQD";
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    function closeSide() {
+      sideNav.classList.remove("open");
+      sideBackdrop.classList.remove("open");
+    }
+
+    document.getElementById("burgerBtn").addEventListener("click", function () {
+      sideNav.classList.add("open");
+      sideBackdrop.classList.add("open");
+    });
+    sideBackdrop.addEventListener("click", closeSide);
+
+    document.querySelectorAll("[data-close]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        closeModal(btn.getAttribute("data-close"));
+      });
+    });
+    document.querySelectorAll(".modal-bg").forEach(function (bg) {
+      bg.addEventListener("click", function (e) {
+        if (e.target === bg) bg.classList.remove("open");
+      });
+    });
+
+    function showPage(name) {
+      currentPage = name;
+      document.querySelectorAll(".nav-btn").forEach(function (b) {
+        b.classList.toggle("active", b.getAttribute("data-page") === name);
+      });
+      document.querySelectorAll(".page").forEach(function (p) {
+        p.classList.toggle("active", p.id === "page-" + name);
+      });
+      const titleEl = document.getElementById("pageTitle");
+      titleEl.setAttribute("data-i18n", pageTitleKeys[name] || "titleItems");
+      titleEl.textContent = t(pageTitleKeys[name] || "titleItems");
+      document.getElementById("statsBar").style.display = name === "settings" ? "none" : "grid";
+      closeSide();
+    }
+
+    document.querySelectorAll(".nav-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        showPage(btn.getAttribute("data-page"));
+      });
+    });
+
+    function showCloudBanner(html) {
+      const el = document.getElementById("cloudBanner");
+      if (!el) return;
+      if (!html) {
+        el.classList.remove("is-on");
+        el.innerHTML = "";
+        return;
+      }
+      el.innerHTML = html;
+      el.classList.add("is-on");
+    }
+
+    function firestoreErr(err) {
+      const code = String((err && err.code) || "");
+      const msg = String((err && err.message) || err || "");
+      const full = (code ? "[" + code + "] " : "") + msg;
+
+      if (/permission|PERMISSION_DENIED|missing or insufficient/i.test(msg) || code === "permission-denied") {
+        return "Permission denied. Publish firestore.rules for collections: products, categories, offers, settings. " + full;
+      }
+      if (/unauthenticated|auth\//i.test(code + msg)) {
+        return "Not authenticated. Log in again. " + full;
+      }
+      if (/unavailable|deadline|timeout|network|Failed to fetch|offline/i.test(msg + code)) {
+        return "Network/Firestore transport issue. Hard refresh, check internet, stay on localhost. " + full;
+      }
+      if (/database.*not found/i.test(msg)) {
+        return "SDK cannot see DB id \"" + (window.__FIRESTORE_DB_ID__ || localStorage.getItem("nl_fs_db") || "(default)") +
+          "\". In Console check the exact Database ID. If it is not (default), run: localStorage.setItem('nl_fs_db','YOUR_ID'); location.reload(); " + full;
+      }
+      return full || t("saveFailed");
+    }
+
+    function withTimeout(promise, ms) {
+      let timer;
+      const timeout = new Promise(function (_, reject) {
+        timer = setTimeout(function () {
+          reject(new Error("Firestore request timed out after " + ms + "ms (transport). Try hard refresh."));
+        }, ms);
+      });
+      return Promise.race([promise, timeout]).finally(function () {
+        clearTimeout(timer);
+      });
+    }
+
+    function showLogin() {
+      setLoading(false);
+      loginScreen.style.display = "grid";
+      app.classList.remove("is-on");
+    }
+
+    function showApp(user) {
+      loginScreen.style.display = "none";
+      app.classList.add("is-on");
+      document.getElementById("userEmail").textContent = user && user.email ? user.email : "";
+      document.getElementById("settingsAccount").textContent = user && user.email ? user.email : "—";
+      loadAll();
+    }
+
+    onAuthStateChanged(auth, function (user) {
+      if (user) showApp(user);
+      else showLogin();
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      loginError.textContent = "";
+      try {
+        await signInWithEmailAndPassword(
+          auth,
+          document.getElementById("email").value.trim(),
+          document.getElementById("password").value
+        );
+      } catch (err) {
+        loginError.textContent = authError(err);
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", async function () {
+      await signOut(auth);
+    });
+
+    async function loadAll() {
+      setLoading(true);
+      showCloudBanner("");
+      try {
+        const [menu, offs, sets] = await withTimeout(Promise.all([
+          fetchMenu(false),
+          fetchOffers(false),
+          fetchSettings(),
+        ]), 30000);
+        categories = menu.categories || [];
+        products = menu.products || [];
+        offers = offs || [];
+        settings = sets;
+        updateStats();
+        fillCatSelect();
+        fillOfferProductSelect();
+        fillItemFilter();
+        renderItems();
+        renderCategories();
+        renderOffers();
+        fillSettingsForm();
+        showCloudBanner("");
+        const dbId = getFirestoreDatabaseId();
+        if (dbId) console.info("[NextLevel] Using Firestore database:", dbId);
+      } catch (err) {
+        categories = [];
+        products = [];
+        offers = [];
+        settings = settings || null;
+        updateStats();
+        renderItems();
+        renderCategories();
+        renderOffers();
+        const nice = firestoreErr(err);
+        showCloudBanner(
+          "<strong>Firestore connection error</strong><br>" + nice +
+          "<br><br>Collections used by this app: <code>products</code>, <code>categories</code>, <code>offers</code>, <code>settings</code>." +
+          "<br>Publish matching rules, then Retry." +
+          " <button type=\"button\" class=\"btn btn-ghost btn-sm\" id=\"retryCloudBtn\" style=\"margin-left:.5rem;width:auto\">Retry</button>"
+        );
+        const retry = document.getElementById("retryCloudBtn");
+        if (retry) retry.addEventListener("click", function () { loadAll(); });
+        toast(nice);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    function updateStats() {
+      document.getElementById("statItems").textContent = products.length;
+      document.getElementById("statCats").textContent = categories.length;
+      document.getElementById("statOffers").textContent = offers.length;
+      document.getElementById("statActiveOffers").textContent = offers.filter(function (o) {
+        return o.active !== false;
+      }).length;
+    }
+
+    function catLabel(c) {
+      if (!c) return "";
+      const n = c.name || {};
+      return n[lang] || n.en || c.id;
+    }
+
+    function fillCatSelect(selected) {
+      const sel = document.getElementById("itemCat");
+      sel.innerHTML = categories.map(function (c) {
+        return '<option value="' + c.id + '"' + (selected === c.id ? " selected" : "") + ">" +
+          catLabel(c) + "</option>";
+      }).join("");
+    }
+
+    function fillItemFilter() {
+      const sel = document.getElementById("itemFilterCat");
+      const cur = sel.value;
+      sel.innerHTML = '<option value="">' + t("allCategories") + "</option>" + categories.map(function (c) {
+        return '<option value="' + c.id + '">' + catLabel(c) + "</option>";
+      }).join("");
+      sel.value = cur;
+    }
+
+    function fillOfferProductSelect(selected) {
+      const sel = document.getElementById("offerProduct");
+      sel.innerHTML = '<option value="">' + t("noneOption") + "</option>" + products.map(function (p) {
+        const n = p.name || {};
+        return '<option value="' + p.id + '"' + (selected === p.id ? " selected" : "") + ">" +
+          (n[lang] || n.en || p.id) + "</option>";
+      }).join("");
+    }
+
+    function fillTimeSelects() {
+      ["setOpenHour", "setCloseHour"].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (!el.options.length) {
+          let html = "";
+          for (let h = 1; h <= 12; h++) {
+            html += '<option value="' + h + '">' + h + "</option>";
+          }
+          el.innerHTML = html;
+        }
+      });
+      ["setOpenMin", "setCloseMin"].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (!el.options.length) {
+          let html = "";
+          for (let m = 0; m < 60; m++) {
+            const v = String(m).padStart(2, "0");
+            html += '<option value="' + m + '">' + v + "</option>";
+          }
+          el.innerHTML = html;
+        }
+      });
+    }
+
+    function ensureMinuteOption(selectEl, minute) {
+      const val = String(minute);
+      if (!selectEl) return;
+      const exists = Array.prototype.some.call(selectEl.options, function (o) {
+        return o.value === val;
+      });
+      if (!exists) {
+        const opt = document.createElement("option");
+        opt.value = val;
+        opt.textContent = String(minute).padStart(2, "0");
+        selectEl.appendChild(opt);
+      }
+    }
+
+    function setTimeSelects(prefix, hhmm) {
+      fillTimeSelects();
+      const p = to12Parts(hhmm || "16:00");
+      const hourEl = document.getElementById(prefix + "Hour");
+      const minEl = document.getElementById(prefix + "Min");
+      const ampmEl = document.getElementById(prefix + "Ampm");
+      ensureMinuteOption(minEl, p.minute);
+      if (hourEl) hourEl.value = String(p.hour);
+      if (minEl) minEl.value = String(p.minute);
+      if (ampmEl) ampmEl.value = p.ampm;
+    }
+
+    function readTimeSelects(prefix) {
+      fillTimeSelects();
+      return from12Parts(
+        document.getElementById(prefix + "Hour").value,
+        document.getElementById(prefix + "Min").value,
+        document.getElementById(prefix + "Ampm").value
+      );
+    }
+
+    function updateHoursPreview() {
+      const openEl = document.getElementById("hoursPreviewOpen");
+      const closeEl = document.getElementById("hoursPreviewClose");
+      if (!openEl || !closeEl) return;
+      const open = readTimeSelects("setOpen");
+      const close = readTimeSelects("setClose");
+      const label = formatOpenClose({ openTime: open, closeTime: close });
+      openEl.textContent = label.open;
+      closeEl.textContent = label.close;
+    }
+
+    function bindHoursPreview() {
+      ["setOpenHour", "setOpenMin", "setOpenAmpm", "setCloseHour", "setCloseMin", "setCloseAmpm"].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener("change", updateHoursPreview);
+      });
+    }
+
+    function collectSettingsPayload(extra) {
+      return Object.assign({
+        venueName: {
+          en: document.getElementById("setNameEn").value,
+          ar: document.getElementById("setNameAr").value,
+          ku: document.getElementById("setNameKu").value,
+        },
+        showcaseTitle: {
+          en: document.getElementById("showTitleEn").value || ((settings && settings.showcaseTitle && settings.showcaseTitle.en) || "HOT OFFERS"),
+          ar: document.getElementById("showTitleAr").value || ((settings && settings.showcaseTitle && settings.showcaseTitle.ar) || ""),
+          ku: document.getElementById("showTitleKu").value || ((settings && settings.showcaseTitle && settings.showcaseTitle.ku) || ""),
+        },
+        phone: document.getElementById("setPhone").value,
+        whatsapp: document.getElementById("setWhatsapp").value,
+        googleMaps: document.getElementById("setGoogleMaps").value,
+        locationName: document.getElementById("setLocationName").value,
+        address: document.getElementById("setAddress").value,
+        currency: document.getElementById("setCurrency").value,
+        defaultLang: document.getElementById("setLang").value,
+        note: document.getElementById("setNote").value,
+        showOffers: document.getElementById("setShowOffers").checked,
+        cartEnabled: document.getElementById("setCartEnabled").checked,
+        openTime: readTimeSelects("setOpen"),
+        closeTime: readTimeSelects("setClose"),
+        openDays: Array.from(document.querySelectorAll("#setOpenDays input[type=checkbox]:checked")).map(function (cb) {
+          return Number(cb.value);
+        }),
+        social: {
+          instagram: document.getElementById("setIg").value,
+          facebook: document.getElementById("setFb").value,
+          tiktok: document.getElementById("setTt").value,
+          youtube: document.getElementById("setYt").value,
+          snapchat: document.getElementById("setSn").value,
+        },
+      }, extra || {});
+    }
+
+    function fillSettingsForm() {
+      if (!settings) return;
+      document.getElementById("setNameEn").value = (settings.venueName && settings.venueName.en) || "";
+      document.getElementById("setNameAr").value = (settings.venueName && settings.venueName.ar) || "";
+      document.getElementById("setNameKu").value = (settings.venueName && settings.venueName.ku) || "";
+      document.getElementById("setPhone").value = settings.phone || "";
+      document.getElementById("setWhatsapp").value = settings.whatsapp || "";
+      document.getElementById("setGoogleMaps").value = settings.googleMaps || "";
+      document.getElementById("setLocationName").value = settings.locationName || "";
+      document.getElementById("setAddress").value = settings.address || "";
+      document.getElementById("setCurrency").value = settings.currency || "IQD";
+      document.getElementById("setLang").value = settings.defaultLang || "en";
+      document.getElementById("setNote").value = settings.note || "";
+      document.getElementById("setShowOffers").checked = settings.showOffers !== false;
+      document.getElementById("setCartEnabled").checked = settings.cartEnabled !== false;
+      fillTimeSelects();
+      setTimeSelects("setOpen", settings.openTime || "16:00");
+      setTimeSelects("setClose", settings.closeTime || "02:00");
+      updateHoursPreview();
+      const days = Array.isArray(settings.openDays) ? settings.openDays.map(String) : ["0","1","2","3","4","5","6"];
+      document.querySelectorAll("#setOpenDays input[type=checkbox]").forEach(function (cb) {
+        cb.checked = days.indexOf(cb.value) !== -1;
+      });
+      const social = settings.social || {};
+      document.getElementById("setIg").value = social.instagram || "";
+      document.getElementById("setFb").value = social.facebook || "";
+      document.getElementById("setTt").value = social.tiktok || "";
+      document.getElementById("setYt").value = social.youtube || "";
+      document.getElementById("setSn").value = social.snapchat || "";
+      fillShowcaseForm();
+    }
+
+    function fillShowcaseForm() {
+      if (!settings) return;
+      const st = settings.showcaseTitle || {};
+      document.getElementById("showTitleEn").value = st.en || "HOT OFFERS";
+      document.getElementById("showTitleAr").value = st.ar || "";
+      document.getElementById("showTitleKu").value = st.ku || "";
+    }
+
+    function discountLabel(o) {
+      if (o.discountType === "percent" && o.discountValue) return o.discountValue + "% OFF";
+      if (o.discountType === "fixed" && o.discountValue) return money(o.discountValue) + " OFF";
+      return o.badge || "OFFER";
+    }
+
+    function filteredProducts() {
+      const q = (document.getElementById("itemSearch").value || "").toLowerCase().trim();
+      const cat = document.getElementById("itemFilterCat").value;
+      return products.filter(function (p) {
+        if (cat && p.cat !== cat) return false;
+        if (!q) return true;
+        return (
+          (p.name && p.name.en && p.name.en.toLowerCase().includes(q)) ||
+          (p.name && p.name.ar && p.name.ar.includes(q)) ||
+          (p.name && p.name.ku && p.name.ku.includes(q)) ||
+          String(p.price).includes(q)
+        );
+      });
+    }
+
+    function renderItems() {
+      const grid = document.getElementById("itemsGrid");
+      const list = filteredProducts();
+      if (!list.length) {
+        grid.innerHTML = '<div class="empty">' + t("noItems") + "</div>";
+        return;
+      }
+      grid.innerHTML = list.map(function (p) {
+        const cat = categories.find(function (c) { return c.id === p.cat; });
+        const n = p.name || {};
+        const d = p.description || {};
+        const img = p.img
+          ? '<img src="' + p.img + '" alt="" />'
+          : '<div class="emoji-big"><i class="fa-solid fa-utensils"></i></div>';
+        const descLine = d[lang] || d.en || "";
+        return (
+          '<article class="card">' +
+          '<div class="card-img">' + img + "</div>" +
+          '<div class="card-body">' +
+          (p.badge ? '<span class="badge">' + p.badge + "</span>" : "") +
+          "<h3>" + (n[lang] || n.en || p.id) + "</h3>" +
+          (descLine ? '<div class="meta card-desc-line">' + descLine + "</div>" : "") +
+          '<div class="meta">' + (cat ? catLabel(cat) : p.cat) +
+          (p.popular ? " · " + t("popular") : "") + "</div>" +
+          '<div class="status-dot' + (p.available === false ? " is-off" : "") + '">' +
+          (p.available === false ? t("hidden") : t("availableStatus")) + "</div>" +
+          '<div class="price">' + money(p.price) + "</div>" +
+          '<div class="row-actions">' +
+          '<button class="btn btn-ghost btn-sm" type="button" data-edit-item="' + p.id + '">' + t("edit") + "</button>" +
+          '<button class="btn btn-danger btn-sm" type="button" data-del-item="' + p.id + '">' + t("delete") + "</button>" +
+          "</div></div></article>"
+        );
+      }).join("");
+    }
+
+    function renderCategories() {
+      const grid = document.getElementById("catsGrid");
+      if (!categories.length) {
+        grid.innerHTML = '<div class="empty">' + t("noCategories") + "</div>";
+        return;
+      }
+      const sorted = categories.slice().sort(function (a, b) { return (a.sort || 0) - (b.sort || 0); });
+      grid.innerHTML = sorted.map(function (c) {
+        const count = products.filter(function (p) { return p.cat === c.id; }).length;
+        const n = c.name || {};
+        const media = c.img
+          ? '<img src="' + c.img + '" alt="" />'
+          : '<div class="emoji-big"><i class="fa-solid fa-folder"></i></div>';
+        return (
+          '<article class="card">' +
+          '<div class="card-img">' + media + "</div>" +
+          '<div class="card-body">' +
+          "<h3>" + (n[lang] || n.en || c.id) + "</h3>" +
+          '<div class="meta">' + (n.ar || "") + (n.ku ? " · " + n.ku : "") + "</div>" +
+          '<div class="meta">' + count + " " + t("itemsCount") + '</div>' +
+          '<span class="sort-pill">' + t("sortLabel") + " " + (c.sort || 0) + "</span>" +
+          '<div class="row-actions">' +
+          '<button class="btn btn-ghost btn-sm" type="button" data-edit-cat="' + c.id + '">' + t("edit") + "</button>" +
+          '<button class="btn btn-danger btn-sm" type="button" data-del-cat="' + c.id + '">' + t("delete") + "</button>" +
+          "</div></div></article>"
+        );
+      }).join("");
+    }
+
+    function renderOffers() {
+      const grid = document.getElementById("offersGrid");
+      if (!offers.length) {
+        grid.innerHTML = '<div class="empty">' + t("noOffers") + "</div>";
+        return;
+      }
+      grid.innerHTML = offers.map(function (o) {
+        const img = o.img
+          ? '<img src="' + o.img + '" alt="" />'
+          : '<div class="emoji-big"><i class="fa-solid fa-tags"></i></div>';
+        const linked = products.find(function (p) { return p.id === o.productId; });
+        const title = o.title || {};
+        const desc = o.description || {};
+        return (
+          '<article class="card">' +
+          '<div class="card-img">' + img + "</div>" +
+          '<div class="card-body">' +
+          '<span class="badge' + (o.active === false ? " off" : "") + '">' + discountLabel(o) + "</span>" +
+          "<h3>" + (title[lang] || title.en || o.id) + "</h3>" +
+          '<div class="meta">' + (desc[lang] || desc.en || "") + "</div>" +
+          (linked ? '<div class="meta">' + t("linked") + ": " + ((linked.name && (linked.name[lang] || linked.name.en)) || "") + "</div>" : "") +
+          '<div class="status-dot' + (o.active === false ? " is-off" : "") + '">' +
+          (o.active === false ? t("inactive") : t("active")) + "</div>" +
+          '<span class="sort-pill">' + t("sortLabel") + " " + (o.sort || 0) + "</span>" +
+          '<div class="row-actions">' +
+          '<button class="btn btn-ghost btn-sm" type="button" data-edit-offer="' + o.id + '">' + t("edit") + "</button>" +
+          '<button class="btn btn-danger btn-sm" type="button" data-del-offer="' + o.id + '">' + t("delete") + "</button>" +
+          "</div></div></article>"
+        );
+      }).join("");
+    }
+
+    document.getElementById("itemSearch").addEventListener("input", renderItems);
+    document.getElementById("itemFilterCat").addEventListener("change", renderItems);
+
+    document.getElementById("itemsGrid").addEventListener("click", async function (e) {
+      const edit = e.target.closest("[data-edit-item]");
+      const del = e.target.closest("[data-del-item]");
+      if (edit) {
+        const p = products.find(function (x) { return x.id === edit.getAttribute("data-edit-item"); });
+        if (!p) return;
+        document.getElementById("itemModalTitle").textContent = t("editItem");
+        document.getElementById("itemId").value = p.id;
+        document.getElementById("itemNameEn").value = (p.name && p.name.en) || "";
+        document.getElementById("itemNameAr").value = (p.name && p.name.ar) || "";
+        document.getElementById("itemNameKu").value = (p.name && p.name.ku) || "";
+        document.getElementById("itemDescEn").value = (p.description && p.description.en) || "";
+        document.getElementById("itemDescAr").value = (p.description && p.description.ar) || "";
+        document.getElementById("itemDescKu").value = (p.description && p.description.ku) || "";
+        fillCatSelect(p.cat);
+        document.getElementById("itemPrice").value = p.price || 0;
+        document.getElementById("itemBadge").value = p.badge || "none";
+        document.getElementById("itemRating").value = p.rating || 5;
+        document.getElementById("itemPopular").checked = !!p.popular;
+        document.getElementById("itemAvailable").checked = p.available !== false;
+        document.getElementById("itemImg").value = p.img || "";
+        document.getElementById("itemFile").value = "";
+        document.getElementById("itemPreview").src = p.img || "";
+        openModal("itemModalBg");
+      }
+      if (del) {
+        if (!confirm(t("confirmDeleteItem"))) return;
+        try {
+          await deleteProduct(del.getAttribute("data-del-item"));
+          toast(t("itemDeleted"));
+          await loadAll();
+        } catch (err) {
+          toast(firestoreErr(err));
+        }
+      }
+    });
+
+    document.getElementById("catsGrid").addEventListener("click", async function (e) {
+      const edit = e.target.closest("[data-edit-cat]");
+      const del = e.target.closest("[data-del-cat]");
+      if (edit) {
+        const c = categories.find(function (x) { return x.id === edit.getAttribute("data-edit-cat"); });
+        if (!c) return;
+        document.getElementById("catModalTitle").textContent = t("editCategory");
+        document.getElementById("catId").value = c.id;
+        document.getElementById("catSort").value = c.sort || 0;
+        document.getElementById("catNameEn").value = (c.name && c.name.en) || "";
+        document.getElementById("catNameAr").value = (c.name && c.name.ar) || "";
+        document.getElementById("catNameKu").value = (c.name && c.name.ku) || "";
+        document.getElementById("catImg").value = c.img || "";
+        document.getElementById("catFile").value = "";
+        document.getElementById("catPreview").src = c.img || "";
+        openModal("catModalBg");
+      }
+      if (del) {
+        if (!confirm(t("confirmDeleteCat"))) return;
+        try {
+          await deleteCategory(del.getAttribute("data-del-cat"));
+          toast(t("catDeleted"));
+          await loadAll();
+        } catch (err) {
+          toast(firestoreErr(err));
+        }
+      }
+    });
+
+    document.getElementById("offersGrid").addEventListener("click", async function (e) {
+      const edit = e.target.closest("[data-edit-offer]");
+      const del = e.target.closest("[data-del-offer]");
+      if (edit) {
+        const o = offers.find(function (x) { return x.id === edit.getAttribute("data-edit-offer"); });
+        if (!o) return;
+        document.getElementById("offerModalTitle").textContent = t("editOffer");
+        document.getElementById("offerId").value = o.id;
+        document.getElementById("offerTitleEn").value = (o.title && o.title.en) || "";
+        document.getElementById("offerTitleAr").value = (o.title && o.title.ar) || "";
+        document.getElementById("offerTitleKu").value = (o.title && o.title.ku) || "";
+        document.getElementById("offerDescEn").value = (o.description && o.description.en) || "";
+        document.getElementById("offerDescAr").value = (o.description && o.description.ar) || "";
+        document.getElementById("offerDescKu").value = (o.description && o.description.ku) || "";
+        document.getElementById("offerType").value = o.discountType || "percent";
+        document.getElementById("offerValue").value = o.discountValue || 0;
+        document.getElementById("offerBadge").value = o.badge || "OFFER";
+        document.getElementById("offerSort").value = o.sort || 0;
+        fillOfferProductSelect(o.productId || "");
+        document.getElementById("offerActive").checked = o.active !== false;
+        document.getElementById("offerImg").value = o.img || "";
+        document.getElementById("offerFile").value = "";
+        document.getElementById("offerPreview").src = o.img || "";
+        openModal("offerModalBg");
+      }
+      if (del) {
+        if (!confirm(t("confirmDeleteOffer"))) return;
+        try {
+          await deleteOffer(del.getAttribute("data-del-offer"));
+          toast(t("offerDeleted"));
+          await loadAll();
+        } catch (err) {
+          toast(firestoreErr(err));
+        }
+      }
+    });
+
+    document.getElementById("addItemBtn").addEventListener("click", function () {
+      if (!categories.length) {
+        toast(t("addCatFirst"));
+        showPage("categories");
+        return;
+      }
+      document.getElementById("itemModalTitle").textContent = t("addItem");
+      document.getElementById("itemForm").reset();
+      document.getElementById("itemId").value = "";
+      document.getElementById("itemImg").value = "";
+      document.getElementById("itemAvailable").checked = true;
+      document.getElementById("itemRating").value = 5;
+      document.getElementById("itemPreview").removeAttribute("src");
+      fillCatSelect();
+      openModal("itemModalBg");
+    });
+
+    document.getElementById("addCatBtn").addEventListener("click", function () {
+      document.getElementById("catModalTitle").textContent = t("addCategory");
+      document.getElementById("catForm").reset();
+      document.getElementById("catId").value = "";
+      document.getElementById("catImg").value = "";
+      document.getElementById("catPreview").removeAttribute("src");
+      const maxSort = categories.reduce(function (m, c) {
+        return Math.max(m, Number(c.sort) || 0);
+      }, -1);
+      document.getElementById("catSort").value = maxSort + 1;
+      openModal("catModalBg");
+    });
+
+    document.getElementById("addOfferBtn").addEventListener("click", function () {
+      document.getElementById("offerModalTitle").textContent = t("addOffer");
+      document.getElementById("offerForm").reset();
+      document.getElementById("offerId").value = "";
+      document.getElementById("offerImg").value = "";
+      document.getElementById("offerActive").checked = true;
+      document.getElementById("offerBadge").value = "OFFER";
+      document.getElementById("offerPreview").removeAttribute("src");
+      const maxSort = offers.reduce(function (m, o) {
+        return Math.max(m, Number(o.sort) || 0);
+      }, -1);
+      document.getElementById("offerSort").value = maxSort + 1;
+      fillOfferProductSelect();
+      openModal("offerModalBg");
+    });
+
+    document.getElementById("itemClearImg").addEventListener("click", function () {
+      document.getElementById("itemImg").value = "";
+      document.getElementById("itemFile").value = "";
+      document.getElementById("itemPreview").removeAttribute("src");
+    });
+
+    document.getElementById("catClearImg").addEventListener("click", function () {
+      document.getElementById("catImg").value = "";
+      document.getElementById("catFile").value = "";
+      document.getElementById("catPreview").removeAttribute("src");
+    });
+
+    document.getElementById("offerClearImg").addEventListener("click", function () {
+      document.getElementById("offerImg").value = "";
+      document.getElementById("offerFile").value = "";
+      document.getElementById("offerPreview").removeAttribute("src");
+    });
+
+    function bindImgUrlPreview(inputId, previewId) {
+      const input = document.getElementById(inputId);
+      const preview = document.getElementById(previewId);
+      input.addEventListener("input", function () {
+        const v = (input.value || "").trim();
+        if (v) preview.src = v;
+        else preview.removeAttribute("src");
+      });
+    }
+    bindImgUrlPreview("itemImg", "itemPreview");
+    bindImgUrlPreview("catImg", "catPreview");
+    bindImgUrlPreview("offerImg", "offerPreview");
+
+    function storageUploadError(err) {
+      const msg = (err && err.message) || "";
+      if (/upload\.php|localhost|XAMPP|Failed to fetch|NetworkError/i.test(msg)) {
+        return t("localUploadFailed");
+      }
+      return msg || t("uploadFailed");
+    }
+
+    document.getElementById("itemFile").addEventListener("change", async function () {
+      const file = this.files && this.files[0];
+      if (!file) return;
+      try {
+        toast(t("uploading"));
+        const url = await uploadImage(file, "products");
+        document.getElementById("itemImg").value = url;
+        document.getElementById("itemPreview").src = url;
+        toast(t("imageUploaded"));
+      } catch (err) {
+        this.value = "";
+        toast(storageUploadError(err));
+      }
+    });
+
+    document.getElementById("catFile").addEventListener("change", async function () {
+      const file = this.files && this.files[0];
+      if (!file) return;
+      try {
+        toast(t("uploading"));
+        const url = await uploadImage(file, "categories");
+        document.getElementById("catImg").value = url;
+        document.getElementById("catPreview").src = url;
+        toast(t("imageUploaded"));
+      } catch (err) {
+        this.value = "";
+        toast(storageUploadError(err));
+      }
+    });
+
+    document.getElementById("offerFile").addEventListener("change", async function () {
+      const file = this.files && this.files[0];
+      if (!file) return;
+      try {
+        toast(t("uploading"));
+        const url = await uploadImage(file, "offers");
+        document.getElementById("offerImg").value = url;
+        document.getElementById("offerPreview").src = url;
+        toast(t("imageUploaded"));
+      } catch (err) {
+        this.value = "";
+        toast(storageUploadError(err));
+      }
+    });
+
+    document.getElementById("itemForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      try {
+        await saveProduct({
+          id: document.getElementById("itemId").value,
+          cat: document.getElementById("itemCat").value,
+          price: Number(document.getElementById("itemPrice").value || 0),
+          rating: Number(document.getElementById("itemRating").value || 5),
+          badge: document.getElementById("itemBadge").value,
+          popular: document.getElementById("itemPopular").checked,
+          available: document.getElementById("itemAvailable").checked,
+          img: document.getElementById("itemImg").value,
+          name: {
+            en: document.getElementById("itemNameEn").value,
+            ar: document.getElementById("itemNameAr").value,
+            ku: document.getElementById("itemNameKu").value,
+          },
+          description: {
+            en: document.getElementById("itemDescEn").value,
+            ar: document.getElementById("itemDescAr").value,
+            ku: document.getElementById("itemDescKu").value,
+          },
+        });
+        closeModal("itemModalBg");
+        toast(t("itemSaved"));
+        await loadAll();
+      } catch (err) {
+        toast(firestoreErr(err));
+      }
+    });
+
+    document.getElementById("catForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      try {
+        await saveCategory({
+          id: document.getElementById("catId").value,
+          sort: Number(document.getElementById("catSort").value || 0),
+          img: document.getElementById("catImg").value,
+          name: {
+            en: document.getElementById("catNameEn").value,
+            ar: document.getElementById("catNameAr").value,
+            ku: document.getElementById("catNameKu").value,
+          },
+        });
+        closeModal("catModalBg");
+        toast(t("catSaved"));
+        await loadAll();
+      } catch (err) {
+        toast(firestoreErr(err));
+      }
+    });
+
+    document.getElementById("offerForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      try {
+        await saveOffer({
+          id: document.getElementById("offerId").value,
+          title: {
+            en: document.getElementById("offerTitleEn").value,
+            ar: document.getElementById("offerTitleAr").value,
+            ku: document.getElementById("offerTitleKu").value,
+          },
+          description: {
+            en: document.getElementById("offerDescEn").value,
+            ar: document.getElementById("offerDescAr").value,
+            ku: document.getElementById("offerDescKu").value,
+          },
+          discountType: document.getElementById("offerType").value,
+          discountValue: Number(document.getElementById("offerValue").value || 0),
+          badge: document.getElementById("offerBadge").value,
+          sort: Number(document.getElementById("offerSort").value || 0),
+          productId: document.getElementById("offerProduct").value,
+          active: document.getElementById("offerActive").checked,
+          img: document.getElementById("offerImg").value,
+        });
+        closeModal("offerModalBg");
+        toast(t("offerSaved"));
+        await loadAll();
+      } catch (err) {
+        toast(firestoreErr(err));
+      }
+    });
+
+    document.getElementById("showcaseForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      try {
+        settings = await saveSettings(collectSettingsPayload({
+          showcaseTitle: {
+            en: document.getElementById("showTitleEn").value,
+            ar: document.getElementById("showTitleAr").value,
+            ku: document.getElementById("showTitleKu").value,
+          },
+        }));
+        fillSettingsForm();
+        toast(t("showcaseSaved"));
+      } catch (err) {
+        toast(firestoreErr(err));
+      }
+    });
+
+    document.getElementById("settingsForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      try {
+        settings = await saveSettings(collectSettingsPayload());
+        fillSettingsForm();
+        toast(t("settingsSaved") + " · " + document.getElementById("hoursPreviewOpen").textContent + " → " + document.getElementById("hoursPreviewClose").textContent);
+      } catch (err) {
+        toast(firestoreErr(err));
+      }
+    });
+
+    document.getElementById("seedBtn").addEventListener("click", async function () {
+      if (!confirm(t("confirmSeed"))) return;
+      try {
+        const r = await seedFromJson("data/menu.json");
+        toast(t("seeded").replace("{c}", r.categories).replace("{p}", r.products));
+        await loadAll();
+      } catch (err) {
+        toast(firestoreErr(err));
+      }
+    });
+
+    fillTimeSelects();
+    bindHoursPreview();
+    setTimeSelects("setOpen", "16:00");
+    setTimeSelects("setClose", "02:00");
+    updateHoursPreview();
+  </script>
+</body>
+</html>

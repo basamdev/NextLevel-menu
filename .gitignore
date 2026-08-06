@@ -1,0 +1,26 @@
+# Local / OS
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/
+*.swp
+
+# Env & secrets
+.env
+.env.*
+!.env.example
+credentials.json
+serviceAccount*.json
+
+# Uploaded media (keep folder structure via .gitkeep if needed)
+images/uploads/**
+!images/uploads/**/.gitkeep
+uploads/**
+!uploads/**/.gitkeep
+
+# Dependencies / build
+node_modules/
+dist/
+.firebase/
+*.local

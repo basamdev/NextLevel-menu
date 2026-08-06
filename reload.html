@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050505" />
+  <title>Next Level Game Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050505;
+      --red: #e10600;
+      --red-hot: #ff1f1f;
+      --red-deep: #8b0000;
+      --duration: 2800;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: #fff;
+      font-family: "Orbitron", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .splash {
+      position: relative;
+      min-height: 100%;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 0 1.25rem max(2rem, env(safe-area-inset-bottom));
+      isolation: isolate;
+      opacity: 1;
+      transition: opacity 0.45s ease;
+    }
+
+    .splash.is-leaving {
+      opacity: 0;
+    }
+
+    .hero-art {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        url("images/backgrounds/reload-hero.png") center / cover no-repeat,
+        var(--bg);
+    }
+
+    .hero-veil {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        transparent 0%,
+        transparent 55%,
+        rgba(0, 0, 0, 0.35) 75%,
+        rgba(0, 0, 0, 0.72) 100%
+      );
+    }
+
+    .loader {
+      position: relative;
+      z-index: 2;
+      width: min(360px, 92vw);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: clamp(1rem, 4vh, 2.5rem);
+      animation: fade-up 0.6s ease both;
+    }
+
+    .loader-label {
+      font-weight: 600;
+      font-size: clamp(0.58rem, 2.4vw, 0.72rem);
+      letter-spacing: 0.18em;
+      text-indent: 0.18em;
+      text-transform: uppercase;
+      text-align: center;
+      color: rgba(255, 255, 255, 0.92);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(225, 6, 0, 0.4);
+      overflow: hidden;
+      box-shadow:
+        inset 0 0 8px rgba(0, 0, 0, 0.5),
+        0 0 14px rgba(225, 6, 0, 0.2);
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--red-deep), var(--red), var(--red-hot));
+      box-shadow: 0 0 14px rgba(225, 6, 0, 0.8);
+      transition: width 0.05s linear;
+    }
+
+    .bar-pct {
+      font-weight: 700;
+      font-size: clamp(1rem, 4vw, 1.35rem);
+      color: var(--red-hot);
+      letter-spacing: 0.06em;
+      text-shadow: 0 0 16px rgba(225, 6, 0, 0.7);
+    }
+
+    @keyframes fade-up {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="splash" id="splash">
+    <div class="hero-art" role="img" aria-label="Next Level Game Center"></div>
+    <div class="hero-veil" aria-hidden="true"></div>
+
+    <div class="loader" aria-live="polite">
+      <p class="loader-label">LOADING NEXT LEVEL EXPERIENCE</p>
+      <div class="bar-track">
+        <div class="bar-fill" id="barFill"></div>
+      </div>
+      <div class="bar-pct" id="barPct">0%</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const DURATION = 2800;
+      const FADE_MS = 450;
+      const splash = document.getElementById("splash");
+      const barFill = document.getElementById("barFill");
+      const barPct = document.getElementById("barPct");
+      let start = 0;
+
+      function easeOutCubic(t) {
+        return 1 - Math.pow(1 - t, 3);
+      }
+
+      function tick(now) {
+        if (!start) start = now;
+        const raw = Math.min((now - start) / DURATION, 1);
+        const pct = Math.round(easeOutCubic(raw) * 100);
+
+        barFill.style.width = pct + "%";
+        barPct.textContent = pct + "%";
+
+        if (raw < 1) {
+          requestAnimationFrame(tick);
+        } else {
+          splash.classList.add("is-leaving");
+          setTimeout(function () {
+            window.location.href = "index.html";
+          }, FADE_MS);
+        }
+      }
+
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>
