@@ -163,6 +163,7 @@
     </div>
   </div>
 
+  <script src="js/entry-flow.js"></script>
   <script>
     (function () {
       const DURATION = 2800;
@@ -189,6 +190,7 @@
         } else {
           splash.classList.add("is-leaving");
           setTimeout(function () {
+            if (window.NLFlow) NLFlow.passReload();
             window.location.href = "index.html";
           }, FADE_MS);
         }

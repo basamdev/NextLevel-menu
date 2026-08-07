@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#050505" />
   <title>Admin | Next Level</title>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&family=Orbitron:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <style>
     :root {
@@ -61,7 +61,7 @@
       transition: background 0.3s ease, color 0.2s ease;
       -webkit-font-smoothing: antialiased;
     }
-    html[dir="rtl"] body { font-family: Manrope, "Segoe UI", Tahoma, sans-serif; }
+    html[dir="rtl"] body { font-family: "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif; }
     button, input, select, textarea { font: inherit; color: inherit; }
     button { cursor: pointer; border: 0; background: none; }
     img { max-width: 100%; display: block; }
@@ -826,6 +826,32 @@
     html[data-theme="light"] .preview { background: #f0eaea; }
     html[data-theme="light"] .nav-btn:hover { color: var(--text); }
     html[data-theme="light"] .nav-btn.active { color: var(--text); }
+    html[dir="rtl"] body {
+      font-family: "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+    }
+    html[dir="rtl"] h1,
+    html[dir="rtl"] h2,
+    html[dir="rtl"] h3,
+    html[dir="rtl"] .top h1,
+    html[dir="rtl"] .nav-btn,
+    html[dir="rtl"] .nav-section,
+    html[dir="rtl"] .stat .label,
+    html[dir="rtl"] .toolbar h2,
+    html[dir="rtl"] .card-body h3,
+    html[dir="rtl"] .meta,
+    html[dir="rtl"] .panel-box h3,
+    html[dir="rtl"] .field label,
+    html[dir="rtl"] .btn,
+    html[dir="rtl"] .empty,
+    html[dir="rtl"] .hint,
+    html[dir="rtl"] .modal h3,
+    html[dir="rtl"] .login-card h1,
+    html[dir="rtl"] .login-card p,
+    html[dir="rtl"] [data-i18n] {
+      font-family: "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+      letter-spacing: normal;
+      word-spacing: normal;
+    }
     html[dir="rtl"] .side { border-right: 0; border-left: 1px solid var(--line); }
     html[dir="rtl"] .field { text-align: right; }
     html[dir="rtl"] .nav-btn { text-align: right; }
@@ -908,7 +934,7 @@
         </nav>
 
         <div class="side-foot">
-          <a class="btn btn-ghost btn-sm btn-block" href="menu.html" target="_blank"><i class="fa-solid fa-eye"></i> <span data-i18n="viewMenu">View Menu</span></a>
+          <a class="btn btn-ghost btn-sm btn-block" href="menu.html?from=admin" target="_blank"><i class="fa-solid fa-eye"></i> <span data-i18n="viewMenu">View Menu</span></a>
           <button class="btn btn-ghost btn-sm btn-block" id="logoutBtn" type="button"><i class="fa-solid fa-right-from-bracket"></i> <span data-i18n="logout">Logout</span></button>
         </div>
       </aside>
@@ -1224,7 +1250,7 @@
       <h3 id="offerModalTitle" data-i18n="addOffer">Add Offer</h3>
       <form id="offerForm" class="form-grid">
         <input type="hidden" id="offerId" />
-        <div class="field"><label data-i18n="titleEn">Title (EN) *</label><input id="offerTitleEn" required /></div>
+        <div class="field"><label data-i18n="titleEn">Title (EN)</label><input id="offerTitleEn" placeholder="Special Offer" /></div>
         <div class="form-grid two">
           <div class="field"><label data-i18n="titleAr">Title (AR)</label><input id="offerTitleAr" /></div>
           <div class="field"><label data-i18n="titleKu">Title (KU)</label><input id="offerTitleKu" /></div>

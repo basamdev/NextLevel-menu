@@ -332,7 +332,9 @@ export async function saveOffer(payload) {
     badge: String(payload.badge || "OFFER").trim() || "OFFER",
   };
 
-  if (!data.title.en) throw new Error("Offer title (EN) is required");
+  if (!data.title.en) {
+    data.title.en = data.badge || "Special Offer";
+  }
 
   await setDoc(doc(db, OFFER_COL, id), data, { merge: true });
   return Object.assign({ id: id }, data);
@@ -343,7 +345,7 @@ export async function deleteOffer(id) {
   await deleteDoc(doc(db, OFFER_COL, id));
 }
 
-/** Upload image to local XAMPP folder (no Firebase Storage). */
+/** Upload image: PHP on XAMPP, data-URL fallback for Vercel/static hosts. */
 export async function uploadImage(file, folder) {
   if (!file) throw new Error("No image selected");
   const ok = ["image/jpeg", "image/png", "image/webp", "image/gif"];
@@ -357,22 +359,74 @@ export async function uploadImage(file, folder) {
   body.append("image", file);
   body.append("folder", dir);
 
-  const res = await fetch("api/upload.php", {
-    method: "POST",
-    body: body,
-  });
-
-  let data = null;
   try {
-    data = await res.json();
+    const res = await fetch("api/upload.php", {
+      method: "POST",
+      body: body,
+    });
+    let data = null;
+    try {
+      data = await res.json();
+    } catch (_) {
+      data = null;
+    }
+    if (res.ok && data && data.url) return data.url;
   } catch (_) {
-    data = null;
+    /* PHP unavailable (e.g. Vercel) — fall through */
   }
 
-  if (!res.ok || !data || !data.url) {
-    throw new Error((data && data.error) || "Image upload failed — use XAMPP (localhost)");
-  }
-  return data.url;
+  return fileToDataUrl(file, 1200, 0.78);
+}
+
+function fileToDataUrl(file, maxSide, quality) {
+  return new Promise(function (resolve, reject) {
+    const img = new Image();
+    const objUrl = URL.createObjectURL(file);
+    img.onload = function () {
+      try {
+        let w = img.naturalWidth || img.width;
+        let h = img.naturalHeight || img.height;
+        const max = maxSide || 1200;
+        if (w > max || h > max) {
+          const scale = max / Math.max(w, h);
+          w = Math.round(w * scale);
+          h = Math.round(h * scale);
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, w, h);
+        const q = typeof quality === "number" ? quality : 0.78;
+        const mime = file.type === "image/png" ? "image/png" : "image/jpeg";
+        const url = canvas.toDataURL(mime, q);
+        URL.revokeObjectURL(objUrl);
+        if (!url || url.length < 32) {
+          reject(new Error("Could not process image"));
+          return;
+        }
+        /* Firestore doc limit ~1MB — keep a safety margin */
+        if (url.length > 900000) {
+          const smaller = canvas.toDataURL("image/jpeg", 0.55);
+          if (smaller.length > 900000) {
+            reject(new Error("Image too large — try a smaller photo"));
+            return;
+          }
+          resolve(smaller);
+          return;
+        }
+        resolve(url);
+      } catch (err) {
+        URL.revokeObjectURL(objUrl);
+        reject(err);
+      }
+    };
+    img.onerror = function () {
+      URL.revokeObjectURL(objUrl);
+      reject(new Error("Could not read image"));
+    };
+    img.src = objUrl;
+  });
 }
 
 /** @deprecated use uploadImage */

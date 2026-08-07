@@ -5,9 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#050505" />
   <title>Next Level Game Center</title>
+  <script src="js/entry-flow.js"></script>
+  <script>if (window.NLFlow && !NLFlow.guardIndex()) { /* redirecting */ }</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&family=Orbitron:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer" />
   <style>
     :root {
@@ -673,8 +675,28 @@
     }
 
     /* ——— RTL ——— */
+    html[dir="rtl"] body {
+      font-family: "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+    }
+    html[dir="rtl"] h1,
+    html[dir="rtl"] h2,
+    html[dir="rtl"] h3,
+    html[dir="rtl"] .hero-title,
+    html[dir="rtl"] .section-kicker,
+    html[dir="rtl"] .section-title,
+    html[dir="rtl"] .cta,
+    html[dir="rtl"] .lang-option,
+    html[dir="rtl"] .foot-status,
+    html[dir="rtl"] .foot-hours,
+    html[dir="rtl"] .drawer a,
+    html[dir="rtl"] [data-i18n] {
+      font-family: "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+      letter-spacing: normal;
+      word-spacing: normal;
+    }
     html[dir="rtl"] .brand-sub {
-      letter-spacing: 0.12em;
+      letter-spacing: 0.04em;
+      font-family: "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
     }
 
     html[dir="rtl"] .cta i {

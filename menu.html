@@ -5,9 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#050505" />
   <title>Menu | Next Level Game Center</title>
+  <script src="js/entry-flow.js"></script>
+  <script>if (window.NLFlow && !NLFlow.guardMenu()) { /* redirecting */ }</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&family=Orbitron:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer" />
   <style>
     :root {
@@ -894,7 +896,6 @@
 
     .content {
       min-width: 0;
-      animation: fade-up 0.55s ease 0.18s both;
     }
 
     .section-title {
@@ -1528,6 +1529,50 @@
     html[dir="rtl"] .badge { left: auto; right: 0.75rem; }
     html[dir="rtl"] .card-footer { flex-direction: row-reverse; }
 
+    /* Arabic / Kurdish: connected scripts break with Latin letter-spacing + Orbitron */
+    html[dir="rtl"] body {
+      font-family: "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+    }
+    html[dir="rtl"] h1,
+    html[dir="rtl"] h2,
+    html[dir="rtl"] h3,
+    html[dir="rtl"] h4,
+    html[dir="rtl"] .section-title,
+    html[dir="rtl"] .sidebar h2,
+    html[dir="rtl"] .offers-head .label,
+    html[dir="rtl"] .card-name,
+    html[dir="rtl"] .card-desc,
+    html[dir="rtl"] .cat-btn,
+    html[dir="rtl"] .search-bar input,
+    html[dir="rtl"] .offer-slide .copy h3,
+    html[dir="rtl"] .offer-slide .copy p,
+    html[dir="rtl"] .offer-slide .tag,
+    html[dir="rtl"] .info-panel h3,
+    html[dir="rtl"] .info-panel .info-title,
+    html[dir="rtl"] .info-row,
+    html[dir="rtl"] .cart-drawer h2,
+    html[dir="rtl"] .cart-line-name,
+    html[dir="rtl"] .empty-state p,
+    html[dir="rtl"] .add-btn,
+    html[dir="rtl"] .view-cart-btn,
+    html[dir="rtl"] .float-cart .meta,
+    html[dir="rtl"] .menu-intro-title,
+    html[dir="rtl"] .menu-intro-sub,
+    html[dir="rtl"] [data-i18n] {
+      font-family: "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+      letter-spacing: normal;
+      word-spacing: normal;
+    }
+    html[dir="rtl"] .brand-name,
+    html[dir="rtl"] .brand-sub {
+      letter-spacing: 0.06em;
+    }
+    html[dir="rtl"] .section-title,
+    html[dir="rtl"] .sidebar h2,
+    html[dir="rtl"] .offers-head .label {
+      letter-spacing: 0.02em;
+    }
+
     @media (max-width: 1200px) {
       .products:not(.is-vertical) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
@@ -1596,92 +1641,120 @@
       }
 
       .layout {
-        display: grid;
-        grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
-        gap: 0.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
         padding: 0.15rem 0.5rem 1.1rem;
-        align-items: start;
+        align-items: stretch;
       }
 
       .sidebar {
         position: sticky;
-        top: calc(var(--nav-h) + 0.75rem);
+        top: calc(var(--nav-h) + 0.55rem);
         left: auto;
         right: auto;
         bottom: auto;
-        width: auto;
+        width: 100%;
         height: auto;
-        max-height: calc(100dvh - var(--nav-h) - 1.2rem);
-        z-index: 5;
+        max-height: none;
+        z-index: 15;
         margin: 0;
-        padding: 0.4rem 0.28rem;
-        border-radius: 12px;
-        border: 1px solid rgba(255, 45, 45, 0.5);
-        background: rgba(10, 6, 6, 0.88);
+        padding: 0.55rem 0.45rem 0.5rem;
+        border-radius: 14px;
+        border: 1px solid rgba(255, 45, 45, 0.55);
+        background: rgba(10, 6, 6, 0.94);
         backdrop-filter: blur(18px);
         -webkit-backdrop-filter: blur(18px);
         box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
         transform: none !important;
         visibility: visible !important;
+        opacity: 1 !important;
         pointer-events: auto !important;
-        overflow-x: hidden;
-        overflow-y: auto;
-        -webkit-overflow-scrolling: touch;
+        overflow: visible;
       }
 
       html[dir="rtl"] .sidebar {
         left: auto;
         right: auto;
-        border-radius: 12px;
-        border: 1px solid rgba(255, 45, 45, 0.5);
+        border-radius: 14px;
+        border: 1px solid rgba(255, 45, 45, 0.55);
         box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
         transform: none !important;
       }
 
       .sidebar h2 {
         display: block;
-        font-size: 0.48rem;
-        letter-spacing: 0.08em;
-        text-align: center;
-        padding: 0.15rem 0.1rem 0.4rem;
+        font-size: 0.58rem;
+        letter-spacing: 0.12em;
+        text-align: left;
+        padding: 0 0.2rem 0.45rem;
       }
 
+      html[dir="rtl"] .sidebar h2 { text-align: right; }
+
+      .sidebar nav,
+      #categoryNav {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        gap: 0.45rem;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding: 0.1rem 0.15rem 0.25rem;
+        margin: 0;
+      }
+
+      .sidebar nav::-webkit-scrollbar,
+      #categoryNav::-webkit-scrollbar { display: none; }
+
       .cat-btn {
-        flex-direction: column;
+        flex: 0 0 auto;
+        flex-direction: row;
         justify-content: center;
-        gap: 0.2rem;
-        padding: 0.45rem 0.2rem;
-        margin-bottom: 0.2rem;
-        font-size: 0.55rem;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.5rem 0.75rem;
+        margin-bottom: 0;
+        font-size: 0.72rem;
+        font-weight: 600;
         line-height: 1.15;
         text-align: center;
-        border-radius: 10px;
+        border-radius: 999px;
+        min-height: 42px;
+        white-space: nowrap;
       }
 
       html[dir="rtl"] .cat-btn {
-        flex-direction: column;
+        flex-direction: row-reverse;
       }
 
       .cat-btn .emoji {
-        font-size: 1.25rem;
-        width: 2.65rem;
-        height: 2.65rem;
-        margin: 0 auto 0.15rem;
+        font-size: 1rem;
+        width: 1.85rem;
+        height: 1.85rem;
+        margin: 0;
+        border-radius: 8px;
       }
 
       .cat-btn span:last-child {
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-        width: 100%;
-        word-break: break-word;
+        display: inline;
+        -webkit-line-clamp: unset;
+        overflow: visible;
+        width: auto;
+        word-break: normal;
       }
 
       .cat-btn.is-active {
-        background: rgba(225, 6, 0, 0.28);
+        background: rgba(225, 6, 0, 0.32);
         border-color: rgba(255, 55, 55, 0.95);
         box-shadow: 0 0 0 1px rgba(255, 60, 60, 0.55), 0 0 14px rgba(225, 6, 0, 0.35);
+      }
+
+      .content {
+        width: 100%;
+        min-width: 0;
       }
 
       .sidebar-backdrop,
@@ -1787,9 +1860,8 @@
     }
 
     @media (max-width: 420px) {
-      :root { --sidebar-w: 74px; }
-      .cat-btn { font-size: 0.48rem; padding: 0.38rem 0.12rem; }
-      .cat-btn .emoji { width: 2rem; height: 2rem; font-size: 1rem; }
+      .cat-btn { font-size: 0.68rem; padding: 0.45rem 0.65rem; }
+      .cat-btn .emoji { width: 1.7rem; height: 1.7rem; font-size: 0.9rem; }
       .card-name { font-size: 0.64rem; }
       .price { font-size: 0.62rem; }
     }
@@ -1807,10 +1879,218 @@
         transition-duration: 0.01ms !important;
       }
       html { scroll-behavior: auto; }
+      .menu-intro { display: none !important; }
+      body.menu-booting .app > * { opacity: 1 !important; transform: none !important; visibility: visible !important; }
+      body.menu-ready .cat-btn,
+      body.menu-ready .category-block,
+      body.menu-ready .category-block .card {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+
+    /* After opening animation finishes — never keep content invisible */
+    body.menu-settled .cat-btn,
+    body.menu-settled .category-block,
+    body.menu-settled .category-block .card {
+      opacity: 1 !important;
+      transform: none !important;
+      animation: none !important;
+    }
+
+    /* ——— Cinematic menu opening ——— */
+    .menu-intro {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(ellipse 60% 45% at 50% 40%, rgba(225, 6, 0, 0.22), transparent 60%),
+        #050505;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s;
+    }
+
+    .menu-intro.is-leaving {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .menu-intro-inner {
+      text-align: center;
+      padding: 1.5rem;
+      position: relative;
+    }
+
+    .menu-intro-ring {
+      position: absolute;
+      left: 50%;
+      top: 42%;
+      width: min(220px, 58vw);
+      height: min(220px, 58vw);
+      transform: translate(-50%, -50%) scale(0.72);
+      border-radius: 50%;
+      border: 1px solid rgba(225, 6, 0, 0.35);
+      box-shadow: 0 0 40px rgba(225, 6, 0, 0.2), inset 0 0 30px rgba(225, 6, 0, 0.08);
+      opacity: 0;
+      animation: introRing 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+    }
+
+    .menu-intro-logo {
+      width: clamp(88px, 22vw, 120px);
+      margin: 0 auto 1.1rem;
+      filter: drop-shadow(0 0 28px rgba(225, 6, 0, 0.55));
+      opacity: 0;
+      transform: scale(0.7) translateY(12px);
+      animation: introLogo 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+      position: relative;
+      z-index: 1;
+    }
+
+    .menu-intro-title {
+      font-family: "Orbitron", sans-serif;
+      font-size: clamp(1.15rem, 4.5vw, 1.65rem);
+      letter-spacing: 0.28em;
+      font-weight: 800;
+      opacity: 0;
+      transform: translateY(18px);
+      animation: introTitle 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
+      position: relative;
+      z-index: 1;
+    }
+
+    .menu-intro-title span {
+      color: var(--red-hot);
+      text-shadow: 0 0 18px rgba(225, 6, 0, 0.55);
+    }
+
+    .menu-intro-line {
+      width: 0;
+      height: 2px;
+      margin: 1rem auto 0.85rem;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, var(--red-hot), transparent);
+      box-shadow: 0 0 14px rgba(225, 6, 0, 0.7);
+      animation: introLine 0.7s ease 0.7s forwards;
+    }
+
+    .menu-intro-sub {
+      font-family: "Orbitron", sans-serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.22em;
+      color: rgba(255, 255, 255, 0.55);
+      opacity: 0;
+      animation: introTitle 0.6s ease 0.9s forwards;
+    }
+
+    @keyframes introRing {
+      to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    }
+    @keyframes introLogo {
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes introTitle {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes introLine {
+      to { width: min(160px, 42vw); }
+    }
+
+    body.menu-booting {
+      overflow: hidden;
+    }
+
+    body.menu-booting .app > .navbar,
+    body.menu-booting .app > .search-wrap,
+    body.menu-booting .app > .offers-wrap,
+    body.menu-booting .app > .layout,
+    body.menu-booting .float-cart {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    body.menu-ready .app > .navbar {
+      animation: revealDown 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    body.menu-ready .app > .search-wrap {
+      animation: revealUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+    }
+    body.menu-ready .app > .offers-wrap {
+      animation: revealUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+    }
+    body.menu-ready .app > .layout {
+      animation: revealUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both;
+    }
+    body.menu-ready .float-cart {
+      animation: revealUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both;
+    }
+
+    @keyframes revealDown {
+      from { opacity: 0; transform: translateY(-22px); visibility: visible; }
+      to { opacity: 1; transform: translateY(0); visibility: visible; }
+    }
+    @keyframes revealUp {
+      from { opacity: 0; transform: translateY(28px); visibility: visible; }
+      to { opacity: 1; transform: translateY(0); visibility: visible; }
+    }
+
+    body.menu-ready .cat-btn {
+      opacity: 0;
+      animation: catReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes catReveal {
+      from { opacity: 0; transform: translateX(-14px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    html[dir="rtl"] body.menu-ready .cat-btn {
+      animation-name: catRevealRtl;
+    }
+    @keyframes catRevealRtl {
+      from { opacity: 0; transform: translateX(14px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    body.menu-ready .category-block {
+      opacity: 0;
+      animation: sectionReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes sectionReveal {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    body.menu-ready .category-block .card {
+      animation: none;
+      opacity: 0;
+      transform: translateY(18px) scale(0.96);
+      animation: cardReveal 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes cardReveal {
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .content {
+      min-width: 0;
     }
   </style>
 </head>
-<body>
+<body class="menu-booting">
+  <div class="menu-intro" id="menuIntro" aria-hidden="true">
+    <div class="menu-intro-inner">
+      <span class="menu-intro-ring" aria-hidden="true"></span>
+      <img class="menu-intro-logo" src="images/nextlevel.png" alt="" width="120" height="120" />
+      <div class="menu-intro-title">NEXT <span>LEVEL</span></div>
+      <div class="menu-intro-line" aria-hidden="true"></div>
+      <div class="menu-intro-sub">MENU</div>
+    </div>
+  </div>
+
   <div class="bg-scene" aria-hidden="true"></div>
   <div class="bg-hex" aria-hidden="true"></div>
   <div class="bg-overlay" aria-hidden="true"></div>
@@ -2007,7 +2287,7 @@
           items: "items",
           viewCart: "VIEW CART",
           add: "ADD",
-          noResults: "No items found",
+          noResults: "No items yet — add products in Admin",
           offersLabel: "HOT OFFERS",
           offerCta: "VIEW DEAL",
           venueTag: "GAME CENTER",
@@ -2052,7 +2332,7 @@
           items: "عناصر",
           viewCart: "عرض السلة",
           add: "إضافة",
-          noResults: "لا توجد نتائج",
+          noResults: "لا توجد أصناف — أضفها من لوحة التحكم",
           offersLabel: "عروض ساخنة",
           offerCta: "شاهد العرض",
           venueTag: "مركز الألعاب",
@@ -2097,7 +2377,7 @@
           items: "ئایتم",
           viewCart: "سەبەتە ببینە",
           add: "زیادکردن",
-          noResults: "هیچ شتێک نەدۆزرایەوە",
+          noResults: "هیچ کاڵایەک نییە — لە ئەدمین زیاد بکە",
           offersLabel: "ئۆفەری گەرم",
           offerCta: "بینینی ئۆفەر",
           venueTag: "سەنتەری یاری",
@@ -3019,31 +3299,42 @@
       });
 
       async function loadMenu() {
+        let data = { categories: [], products: [] };
+        let offs = [];
+        let sets = settings;
+
         try {
-          const [data, offs, sets] = await Promise.all([
-            fetchMenu(true),
-            fetchOffers(true),
-            fetchSettings(),
-          ]);
-          categories = data.categories && data.categories.length ? data.categories : fallbackCategories;
-          products = data.products || [];
-          offers = offs || [];
-          settings = sets || settings;
-          if (!products.length && !data.categories.length) {
-            throw new Error("empty");
-          }
+          data = await fetchMenu(true);
         } catch (e) {
           try {
             const res2 = await fetch("data/menu.json", { cache: "no-store" });
             const data2 = await res2.json();
-            categories = data2.categories || fallbackCategories;
-            products = (data2.products || []).filter(function (p) { return p.available !== false; });
+            data = {
+              categories: data2.categories || fallbackCategories,
+              products: (data2.products || []).filter(function (p) { return p.available !== false; }),
+            };
           } catch (e2) {
-            categories = fallbackCategories;
-            products = fallbackProducts;
+            data = { categories: fallbackCategories, products: fallbackProducts };
           }
-          offers = [];
         }
+
+        try {
+          offs = await fetchOffers(true);
+        } catch (e) {
+          offs = [];
+        }
+
+        try {
+          sets = await fetchSettings();
+        } catch (e) {
+          sets = settings;
+        }
+
+        categories = data.categories && data.categories.length ? data.categories : fallbackCategories;
+        products = data.products || [];
+        offers = Array.isArray(offs) ? offs : [];
+        settings = sets || settings;
+
         if (!navCategories().some(function (c) { return c.id === activeCat; })) {
           activeCat = "popular";
         }
@@ -3052,9 +3343,56 @@
         renderCategories();
         renderProducts();
         updateCartUI();
+        menuDataReady = true;
+        tryRevealMenu();
+      }
+
+      let introReady = false;
+      let menuDataReady = false;
+
+      function applyRevealDelays() {
+        const cats = document.querySelectorAll(".cat-btn");
+        cats.forEach(function (el, i) {
+          el.style.animationDelay = 0.42 + i * 0.05 + "s";
+        });
+        const blocks = document.querySelectorAll(".category-block");
+        blocks.forEach(function (block, bi) {
+          block.style.animationDelay = 0.48 + bi * 0.12 + "s";
+          block.querySelectorAll(".card").forEach(function (card, ci) {
+            card.style.animationDelay = 0.55 + bi * 0.1 + ci * 0.04 + "s";
+          });
+        });
+      }
+
+      function tryRevealMenu() {
+        if (!introReady || !menuDataReady) return;
+        if (document.body.classList.contains("menu-ready")) return;
+
+        applyRevealDelays();
+
+        const intro = document.getElementById("menuIntro");
+        if (intro) intro.classList.add("is-leaving");
+
+        document.body.classList.remove("menu-booting");
+        document.body.classList.add("menu-ready");
+
+        setTimeout(function () {
+          document.body.classList.add("menu-settled");
+          if (intro && intro.parentNode) intro.parentNode.removeChild(intro);
+        }, 700);
+      }
+
+      function startMenuIntro() {
+        const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const wait = reduce ? 80 : 1550;
+        setTimeout(function () {
+          introReady = true;
+          tryRevealMenu();
+        }, wait);
       }
 
       applyI18n();
+      startMenuIntro();
       loadMenu();
       resize();
       initParticles();
