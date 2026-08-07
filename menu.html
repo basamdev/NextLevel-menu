@@ -426,7 +426,11 @@
       max-height: 280px;
       border-radius: 4px;
       overflow: hidden;
+      touch-action: pan-y;
+      cursor: grab;
+      user-select: none;
     }
+    .offers-stage:active { cursor: grabbing; }
     .offer-slide {
       position: absolute;
       inset: 0;
@@ -795,7 +799,8 @@
       .offer-slide .copy {
         padding: 0.65rem 0.85rem 0.75rem;
       }
-      .offers-nav { display: none; }
+      .offers-nav { display: inline-flex; opacity: 0.85; }
+      .offers-nav:active { opacity: 1; }
     }
 
     /* ——— Layout ——— */
@@ -2445,7 +2450,7 @@
         if (total < 2) return;
         offerTimer = setInterval(function () {
           showOfferSlide((offerIndex + 1) % total);
-        }, 4500);
+        }, 2000);
       }
 
       function showOfferSlide(i) {
@@ -2940,6 +2945,50 @@
           startOfferTimer(n);
         });
       }
+
+      /* Touch / swipe to switch offers */
+      (function bindOfferSwipe() {
+        const stage = els.offersStage;
+        if (!stage) return;
+        let startX = 0;
+        let startY = 0;
+        let tracking = false;
+        let pointerId = null;
+
+        function slidesCount() {
+          return stage.querySelectorAll(".offer-slide").length;
+        }
+
+        stage.addEventListener("pointerdown", function (e) {
+          if (e.button != null && e.button !== 0) return;
+          if (e.target.closest(".cta") || e.target.closest(".offers-nav") || e.target.closest("[data-offer-dot]")) return;
+          tracking = true;
+          pointerId = e.pointerId;
+          startX = e.clientX;
+          startY = e.clientY;
+          try { stage.setPointerCapture(e.pointerId); } catch (_) { /* ignore */ }
+        });
+
+        stage.addEventListener("pointerup", function (e) {
+          if (!tracking || (pointerId != null && e.pointerId !== pointerId)) return;
+          tracking = false;
+          pointerId = null;
+          const n = slidesCount();
+          if (n < 2) return;
+          const dx = e.clientX - startX;
+          const dy = e.clientY - startY;
+          if (Math.abs(dx) < 36 || Math.abs(dx) < Math.abs(dy) * 1.1) return;
+          const rtl = document.documentElement.dir === "rtl";
+          const goNext = rtl ? dx > 0 : dx < 0;
+          showOfferSlide(goNext ? offerIndex + 1 : offerIndex - 1);
+          startOfferTimer(n);
+        });
+
+        stage.addEventListener("pointercancel", function () {
+          tracking = false;
+          pointerId = null;
+        });
+      })();
 
       els.search.addEventListener("input", function () {
         query = els.search.value.trim();
