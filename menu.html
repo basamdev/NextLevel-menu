@@ -421,9 +421,11 @@
 
     .offers-stage {
       position: relative;
-      aspect-ratio: 24 / 7;
-      min-height: 120px;
-      max-height: 200px;
+      aspect-ratio: 16 / 9;
+      min-height: 140px;
+      max-height: 280px;
+      border-radius: 4px;
+      overflow: hidden;
     }
     .offer-slide {
       position: absolute;
@@ -432,9 +434,9 @@
       pointer-events: none;
       transition: opacity 0.55s ease, transform 0.55s ease;
       transform: scale(1.03);
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
+      display: block;
       background: #0a0505;
+      overflow: hidden;
     }
     .offer-slide.is-active {
       opacity: 1;
@@ -443,65 +445,64 @@
       z-index: 2;
     }
     .offer-slide .media {
-      position: relative;
+      position: absolute;
+      inset: 0;
       overflow: hidden;
       min-height: 100%;
+      width: 100%;
+      height: 100%;
     }
     .offer-slide .media img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center;
       display: block;
     }
     .offer-slide .media::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, transparent 40%, rgba(8, 3, 3, 0.92));
+      background: linear-gradient(
+        180deg,
+        rgba(5, 2, 2, 0.02) 0%,
+        rgba(5, 2, 2, 0.08) 55%,
+        rgba(5, 2, 2, 0.55) 100%
+      );
+      pointer-events: none;
     }
     html[dir="rtl"] .offer-slide .media::after {
-      background: linear-gradient(270deg, transparent 40%, rgba(8, 3, 3, 0.92));
+      background: linear-gradient(
+        180deg,
+        rgba(5, 2, 2, 0.02) 0%,
+        rgba(5, 2, 2, 0.08) 55%,
+        rgba(5, 2, 2, 0.55) 100%
+      );
     }
     .offer-slide .copy {
-      position: relative;
+      position: absolute;
+      inset: auto 0 0 0;
       z-index: 1;
       display: flex;
-      flex-direction: column;
-      justify-content: center;
+      flex-direction: row;
+      justify-content: flex-start;
+      align-items: flex-end;
       gap: 0.3rem;
-      padding: 1.8rem 1.1rem 0.9rem;
+      padding: 0.75rem 1rem 0.9rem;
       text-align: start;
+      background: transparent;
+      pointer-events: none;
     }
-    .offer-slide .tag {
-      width: fit-content;
-      font-size: 0.58rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      padding: 0.22rem 0.5rem;
-      border-radius: 999px;
-      background: linear-gradient(135deg, rgba(225, 6, 0, 0.55), rgba(139, 0, 0, 0.7));
-      border: 1px solid rgba(255, 100, 100, 0.55);
-      box-shadow: 0 0 14px rgba(225, 6, 0, 0.35);
+    .offer-slide .copy .cta {
+      pointer-events: auto;
     }
-    .offer-slide h3 {
-      font-family: Orbitron, sans-serif;
-      font-size: clamp(0.82rem, 2vw, 1.1rem);
-      letter-spacing: 0.06em;
-      line-height: 1.25;
-      text-shadow: 0 0 18px rgba(225, 6, 0, 0.35);
-    }
+    .offer-slide .tag,
+    .offer-slide h3,
     .offer-slide p {
-      font-size: 0.74rem;
-      color: rgba(255, 255, 255, 0.68);
-      line-height: 1.35;
-      max-width: 34ch;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+      display: none;
     }
     .offer-slide .cta {
-      margin-top: 0.2rem;
+      margin-top: 0;
       width: fit-content;
       padding: 0.4rem 0.75rem;
       border-radius: 10px;
@@ -516,19 +517,8 @@
     }
     .offer-slide .cta:hover { filter: brightness(1.08); }
 
-    .offer-slide.is-venue {
-      grid-template-columns: 1fr;
-    }
-    .offer-slide.is-venue .media::after {
-      background: linear-gradient(180deg, rgba(5, 2, 2, 0.15), rgba(5, 2, 2, 0.82));
-    }
-    .offer-slide.is-venue .copy {
-      position: absolute;
-      inset: 0;
-      justify-content: flex-end;
-      padding: 1.4rem 1.25rem 1.35rem;
-      background: transparent;
-    }
+    .offer-slide.is-venue .cta { display: none; }
+    .offer-slide.is-venue .copy { display: none; }
 
     .offers-nav {
       position: absolute;
@@ -793,16 +783,18 @@
     }
 
       @media (max-width: 720px) {
-      .offers-stage { aspect-ratio: 16 / 10; max-height: 180px; }
-      .offer-slide { grid-template-columns: 1fr; }
-      .offer-slide .media { min-height: 46%; }
-      .offer-slide .media::after {
-        background: linear-gradient(180deg, transparent 20%, rgba(8, 3, 3, 0.95));
+      .offers-stage {
+        aspect-ratio: 16 / 10;
+        max-height: 220px;
+        min-height: 160px;
       }
-      html[dir="rtl"] .offer-slide .media::after {
-        background: linear-gradient(180deg, transparent 20%, rgba(8, 3, 3, 0.95));
+      .offer-slide .media {
+        min-height: 100%;
+        height: 100%;
       }
-      .offer-slide .copy { padding: 0.85rem 1rem 1rem; }
+      .offer-slide .copy {
+        padding: 0.65rem 0.85rem 0.75rem;
+      }
       .offers-nav { display: none; }
     }
 
@@ -898,6 +890,14 @@
       min-width: 0;
     }
 
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 0.55rem;
+      margin: 0.2rem 0 0.75rem;
+    }
+
     .section-title {
       font-family: "Orbitron", sans-serif;
       font-size: clamp(0.82rem, 2vw, 1rem);
@@ -907,22 +907,8 @@
       align-items: center;
       gap: 0.45rem;
       min-width: 0;
-      flex: 1;
-    }
-
-    .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.65rem;
-      margin: 0.2rem 0 0.75rem;
-    }
-
-    .layout-toggles {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.28rem;
-      flex-shrink: 0;
+      width: auto;
+      flex: 0 1 auto;
     }
 
     .layout-btn {
@@ -933,15 +919,16 @@
       align-items: center;
       justify-content: center;
       color: var(--red-hot);
-      border: 1px solid rgba(225, 6, 0, 0.35);
-      background: rgba(225, 6, 0, 0.08);
+      border: 1px solid rgba(225, 6, 0, 0.4);
+      background: rgba(225, 6, 0, 0.1);
       font-size: 0.78rem;
       transition: 0.2s ease;
+      flex-shrink: 0;
     }
 
     .layout-btn:hover {
-      background: rgba(225, 6, 0, 0.18);
-      border-color: rgba(255, 60, 60, 0.7);
+      background: rgba(225, 6, 0, 0.2);
+      border-color: rgba(255, 60, 60, 0.75);
     }
 
     .layout-btn.is-on {
@@ -952,26 +939,7 @@
     }
 
     .section-title .emoji {
-      width: 2.25rem;
-      height: 2.25rem;
-      border-radius: 10px;
-      object-fit: cover;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.1rem;
-      color: var(--red-hot);
-      vertical-align: middle;
-      overflow: hidden;
-      border: 1px solid rgba(225, 6, 0, 0.28);
-      flex-shrink: 0;
-    }
-    .section-title .emoji img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 7px;
-      display: block;
+      display: none;
     }
 
     .products {
@@ -1556,8 +1524,6 @@
     html[dir="rtl"] .add-btn,
     html[dir="rtl"] .view-cart-btn,
     html[dir="rtl"] .float-cart .meta,
-    html[dir="rtl"] .menu-intro-title,
-    html[dir="rtl"] .menu-intro-sub,
     html[dir="rtl"] [data-i18n] {
       font-family: "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
       letter-spacing: normal;
@@ -1641,28 +1607,28 @@
       }
 
       .layout {
-        display: flex;
-        flex-direction: column;
-        gap: 0.65rem;
+        display: grid;
+        grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+        gap: 0.5rem;
         padding: 0.15rem 0.5rem 1.1rem;
-        align-items: stretch;
+        align-items: start;
       }
 
       .sidebar {
         position: sticky;
-        top: calc(var(--nav-h) + 0.55rem);
+        top: calc(var(--nav-h) + 0.75rem);
         left: auto;
         right: auto;
         bottom: auto;
-        width: 100%;
+        width: auto;
         height: auto;
-        max-height: none;
-        z-index: 15;
+        max-height: calc(100dvh - var(--nav-h) - 1.2rem);
+        z-index: 5;
         margin: 0;
-        padding: 0.55rem 0.45rem 0.5rem;
-        border-radius: 14px;
-        border: 1px solid rgba(255, 45, 45, 0.55);
-        background: rgba(10, 6, 6, 0.94);
+        padding: 0.4rem 0.28rem;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 45, 45, 0.5);
+        background: rgba(10, 6, 6, 0.88);
         backdrop-filter: blur(18px);
         -webkit-backdrop-filter: blur(18px);
         box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
@@ -1670,90 +1636,85 @@
         visibility: visible !important;
         opacity: 1 !important;
         pointer-events: auto !important;
-        overflow: visible;
+        overflow-x: hidden;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
       }
 
       html[dir="rtl"] .sidebar {
         left: auto;
         right: auto;
-        border-radius: 14px;
-        border: 1px solid rgba(255, 45, 45, 0.55);
+        border-radius: 12px;
+        border: 1px solid rgba(255, 45, 45, 0.5);
         box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
         transform: none !important;
       }
 
       .sidebar h2 {
         display: block;
-        font-size: 0.58rem;
-        letter-spacing: 0.12em;
-        text-align: left;
-        padding: 0 0.2rem 0.45rem;
+        font-size: 0.48rem;
+        letter-spacing: 0.08em;
+        text-align: center;
+        padding: 0.15rem 0.1rem 0.4rem;
       }
-
-      html[dir="rtl"] .sidebar h2 { text-align: right; }
 
       .sidebar nav,
       #categoryNav {
-        display: flex;
-        flex-direction: row;
-        flex-wrap: nowrap;
-        gap: 0.45rem;
-        overflow-x: auto;
-        overflow-y: hidden;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-        padding: 0.1rem 0.15rem 0.25rem;
+        display: block;
+        flex-direction: column;
+        overflow-x: hidden;
+        overflow-y: visible;
+        padding: 0;
         margin: 0;
+        gap: 0;
       }
 
-      .sidebar nav::-webkit-scrollbar,
-      #categoryNav::-webkit-scrollbar { display: none; }
-
       .cat-btn {
-        flex: 0 0 auto;
-        flex-direction: row;
+        flex: none;
+        width: 100%;
+        flex-direction: column;
         justify-content: center;
-        align-items: center;
-        gap: 0.4rem;
-        padding: 0.5rem 0.75rem;
-        margin-bottom: 0;
-        font-size: 0.72rem;
-        font-weight: 600;
+        gap: 0.2rem;
+        padding: 0.45rem 0.2rem;
+        margin-bottom: 0.2rem;
+        font-size: 0.55rem;
+        font-weight: 500;
         line-height: 1.15;
         text-align: center;
-        border-radius: 999px;
-        min-height: 42px;
-        white-space: nowrap;
+        border-radius: 10px;
+        min-height: 0;
+        white-space: normal;
       }
 
       html[dir="rtl"] .cat-btn {
-        flex-direction: row-reverse;
+        flex-direction: column;
       }
 
       .cat-btn .emoji {
-        font-size: 1rem;
-        width: 1.85rem;
-        height: 1.85rem;
-        margin: 0;
-        border-radius: 8px;
+        font-size: 1.25rem;
+        width: 2.65rem;
+        height: 2.65rem;
+        margin: 0 auto 0.15rem;
+        border-radius: 10px;
       }
 
       .cat-btn span:last-child {
-        display: inline;
-        -webkit-line-clamp: unset;
-        overflow: visible;
-        width: auto;
-        word-break: normal;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        width: 100%;
+        word-break: break-word;
       }
 
       .cat-btn.is-active {
-        background: rgba(225, 6, 0, 0.32);
+        background: rgba(225, 6, 0, 0.28);
         border-color: rgba(255, 55, 55, 0.95);
         box-shadow: 0 0 0 1px rgba(255, 60, 60, 0.55), 0 0 14px rgba(225, 6, 0, 0.35);
       }
 
       .content {
-        width: 100%;
+        width: auto;
         min-width: 0;
       }
 
@@ -1860,8 +1821,9 @@
     }
 
     @media (max-width: 420px) {
-      .cat-btn { font-size: 0.68rem; padding: 0.45rem 0.65rem; }
-      .cat-btn .emoji { width: 1.7rem; height: 1.7rem; font-size: 0.9rem; }
+      :root { --sidebar-w: 74px; }
+      .cat-btn { font-size: 0.48rem; padding: 0.38rem 0.12rem; }
+      .cat-btn .emoji { width: 2rem; height: 2rem; font-size: 1rem; }
       .card-name { font-size: 0.64rem; }
       .price { font-size: 0.62rem; }
     }
@@ -1879,200 +1841,6 @@
         transition-duration: 0.01ms !important;
       }
       html { scroll-behavior: auto; }
-      .menu-intro { display: none !important; }
-      body.menu-booting .app > * { opacity: 1 !important; transform: none !important; visibility: visible !important; }
-      body.menu-ready .cat-btn,
-      body.menu-ready .category-block,
-      body.menu-ready .category-block .card {
-        opacity: 1 !important;
-        transform: none !important;
-      }
-    }
-
-    /* After opening animation finishes — never keep content invisible */
-    body.menu-settled .cat-btn,
-    body.menu-settled .category-block,
-    body.menu-settled .category-block .card {
-      opacity: 1 !important;
-      transform: none !important;
-      animation: none !important;
-    }
-
-    /* ——— Cinematic menu opening ——— */
-    .menu-intro {
-      position: fixed;
-      inset: 0;
-      z-index: 500;
-      display: grid;
-      place-items: center;
-      background:
-        radial-gradient(ellipse 60% 45% at 50% 40%, rgba(225, 6, 0, 0.22), transparent 60%),
-        #050505;
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s;
-    }
-
-    .menu-intro.is-leaving {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .menu-intro-inner {
-      text-align: center;
-      padding: 1.5rem;
-      position: relative;
-    }
-
-    .menu-intro-ring {
-      position: absolute;
-      left: 50%;
-      top: 42%;
-      width: min(220px, 58vw);
-      height: min(220px, 58vw);
-      transform: translate(-50%, -50%) scale(0.72);
-      border-radius: 50%;
-      border: 1px solid rgba(225, 6, 0, 0.35);
-      box-shadow: 0 0 40px rgba(225, 6, 0, 0.2), inset 0 0 30px rgba(225, 6, 0, 0.08);
-      opacity: 0;
-      animation: introRing 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
-    }
-
-    .menu-intro-logo {
-      width: clamp(88px, 22vw, 120px);
-      margin: 0 auto 1.1rem;
-      filter: drop-shadow(0 0 28px rgba(225, 6, 0, 0.55));
-      opacity: 0;
-      transform: scale(0.7) translateY(12px);
-      animation: introLogo 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
-      position: relative;
-      z-index: 1;
-    }
-
-    .menu-intro-title {
-      font-family: "Orbitron", sans-serif;
-      font-size: clamp(1.15rem, 4.5vw, 1.65rem);
-      letter-spacing: 0.28em;
-      font-weight: 800;
-      opacity: 0;
-      transform: translateY(18px);
-      animation: introTitle 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
-      position: relative;
-      z-index: 1;
-    }
-
-    .menu-intro-title span {
-      color: var(--red-hot);
-      text-shadow: 0 0 18px rgba(225, 6, 0, 0.55);
-    }
-
-    .menu-intro-line {
-      width: 0;
-      height: 2px;
-      margin: 1rem auto 0.85rem;
-      border-radius: 999px;
-      background: linear-gradient(90deg, transparent, var(--red-hot), transparent);
-      box-shadow: 0 0 14px rgba(225, 6, 0, 0.7);
-      animation: introLine 0.7s ease 0.7s forwards;
-    }
-
-    .menu-intro-sub {
-      font-family: "Orbitron", sans-serif;
-      font-size: 0.62rem;
-      letter-spacing: 0.22em;
-      color: rgba(255, 255, 255, 0.55);
-      opacity: 0;
-      animation: introTitle 0.6s ease 0.9s forwards;
-    }
-
-    @keyframes introRing {
-      to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-    }
-    @keyframes introLogo {
-      to { opacity: 1; transform: scale(1) translateY(0); }
-    }
-    @keyframes introTitle {
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes introLine {
-      to { width: min(160px, 42vw); }
-    }
-
-    body.menu-booting {
-      overflow: hidden;
-    }
-
-    body.menu-booting .app > .navbar,
-    body.menu-booting .app > .search-wrap,
-    body.menu-booting .app > .offers-wrap,
-    body.menu-booting .app > .layout,
-    body.menu-booting .float-cart {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    body.menu-ready .app > .navbar {
-      animation: revealDown 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    body.menu-ready .app > .search-wrap {
-      animation: revealUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
-    }
-    body.menu-ready .app > .offers-wrap {
-      animation: revealUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
-    }
-    body.menu-ready .app > .layout {
-      animation: revealUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both;
-    }
-    body.menu-ready .float-cart {
-      animation: revealUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both;
-    }
-
-    @keyframes revealDown {
-      from { opacity: 0; transform: translateY(-22px); visibility: visible; }
-      to { opacity: 1; transform: translateY(0); visibility: visible; }
-    }
-    @keyframes revealUp {
-      from { opacity: 0; transform: translateY(28px); visibility: visible; }
-      to { opacity: 1; transform: translateY(0); visibility: visible; }
-    }
-
-    body.menu-ready .cat-btn {
-      opacity: 0;
-      animation: catReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    @keyframes catReveal {
-      from { opacity: 0; transform: translateX(-14px); }
-      to { opacity: 1; transform: translateX(0); }
-    }
-
-    html[dir="rtl"] body.menu-ready .cat-btn {
-      animation-name: catRevealRtl;
-    }
-    @keyframes catRevealRtl {
-      from { opacity: 0; transform: translateX(14px); }
-      to { opacity: 1; transform: translateX(0); }
-    }
-
-    body.menu-ready .category-block {
-      opacity: 0;
-      animation: sectionReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    @keyframes sectionReveal {
-      from { opacity: 0; transform: translateY(22px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    body.menu-ready .category-block .card {
-      animation: none;
-      opacity: 0;
-      transform: translateY(18px) scale(0.96);
-      animation: cardReveal 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    @keyframes cardReveal {
-      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .content {
@@ -2080,17 +1848,7 @@
     }
   </style>
 </head>
-<body class="menu-booting">
-  <div class="menu-intro" id="menuIntro" aria-hidden="true">
-    <div class="menu-intro-inner">
-      <span class="menu-intro-ring" aria-hidden="true"></span>
-      <img class="menu-intro-logo" src="images/nextlevel.png" alt="" width="120" height="120" />
-      <div class="menu-intro-title">NEXT <span>LEVEL</span></div>
-      <div class="menu-intro-line" aria-hidden="true"></div>
-      <div class="menu-intro-sub">MENU</div>
-    </div>
-  </div>
-
+<body>
   <div class="bg-scene" aria-hidden="true"></div>
   <div class="bg-hex" aria-hidden="true"></div>
   <div class="bg-overlay" aria-hidden="true"></div>
@@ -2420,42 +2178,64 @@
       let activeCat = "popular";
       let query = "";
       let cart = loadCart();
-      const LAYOUT_KEY = "nl_menu_layouts";
-      let sectionLayouts = {};
+      const LAYOUT_KEY = "nl_menu_layout";
+      let menuLayout = "h";
       try {
-        sectionLayouts = JSON.parse(localStorage.getItem(LAYOUT_KEY) || "{}") || {};
+        menuLayout = localStorage.getItem(LAYOUT_KEY) === "v" ? "v" : "h";
       } catch (e) {
-        sectionLayouts = {};
+        menuLayout = "h";
       }
 
-      function getSectionLayout(secId) {
-        return sectionLayouts[secId] === "v" ? "v" : "h";
+      function getMenuLayout() {
+        return menuLayout === "v" ? "v" : "h";
       }
 
-      function setSectionLayout(secId, mode) {
-        sectionLayouts[secId] = mode === "v" ? "v" : "h";
+      function setMenuLayout(mode) {
+        menuLayout = mode === "v" ? "v" : "h";
         try {
-          localStorage.setItem(LAYOUT_KEY, JSON.stringify(sectionLayouts));
+          localStorage.setItem(LAYOUT_KEY, menuLayout);
         } catch (e) { /* ignore */ }
+        syncLayoutToggleUI();
+        applyMenuLayoutToDom();
       }
 
-      function layoutToggleHTML(secId) {
-        const mode = getSectionLayout(secId);
+      function syncLayoutToggleUI() {
+        const mode = getMenuLayout();
+        const isVert = mode === "v";
+        const iconClass = isVert ? "fa-solid fa-bars" : "fa-solid fa-table-cells";
+        const label = isVert ? "Vertical" : "Horizontal";
+        document.querySelectorAll("[data-layout-toggle]").forEach(function (btn) {
+          const icon = btn.querySelector("i");
+          if (icon) icon.className = iconClass;
+          btn.title = label;
+          btn.setAttribute("aria-label", label + " layout");
+          btn.classList.add("is-on");
+        });
+      }
+
+      function applyMenuLayoutToDom() {
+        const mode = getMenuLayout();
+        document.querySelectorAll(".products").forEach(function (grid) {
+          grid.classList.toggle("is-vertical", mode === "v");
+        });
+      }
+
+      function layoutToggleBtnHTML() {
+        const mode = getMenuLayout();
+        const isVert = mode === "v";
         return (
-          '<div class="layout-toggles" role="group" aria-label="Layout">' +
-          '<button class="layout-btn' + (mode === "h" ? " is-on" : "") + '" type="button" data-layout="h" data-sec="' + secId + '" title="Horizontal" aria-label="Horizontal">' +
-          '<i class="fa-solid fa-table-cells"></i></button>' +
-          '<button class="layout-btn' + (mode === "v" ? " is-on" : "") + '" type="button" data-layout="v" data-sec="' + secId + '" title="Vertical" aria-label="Vertical">' +
-          '<i class="fa-solid fa-bars"></i></button>' +
-          "</div>"
+          '<button class="layout-btn is-on" type="button" data-layout-toggle title="' +
+          (isVert ? "Vertical" : "Horizontal") +
+          '" aria-label="' + (isVert ? "Vertical" : "Horizontal") + ' layout">' +
+          '<i class="fa-solid ' + (isVert ? "fa-bars" : "fa-table-cells") + '"></i></button>'
         );
       }
 
-      function sectionHeadHTML(emojiInner, title, secId) {
+      function sectionHeadHTML(title) {
         return (
           '<div class="section-head">' +
-          '<h2 class="section-title"><span class="emoji">' + emojiInner + "</span> " + title + "</h2>" +
-          layoutToggleHTML(secId) +
+          '<h2 class="section-title">' + title + "</h2>" +
+          layoutToggleBtnHTML() +
           "</div>"
         );
       }
@@ -2725,19 +2505,17 @@
         els.offersFrame.hidden = false;
         if (els.offersWrap) els.offersWrap.classList.remove("is-empty");
         els.offersStage.innerHTML = slides.map(function (s, i) {
+          const hasDeal = !s.venue && !!s.productId;
           return (
-            '<article class="offer-slide' + (s.venue ? " is-venue" : "") + (i === 0 ? " is-active" : "") + '"' +
+            '<article class="offer-slide' + (s.venue ? " is-venue" : "") + (hasDeal ? " has-deal" : "") + (i === 0 ? " is-active" : "") + '"' +
             ' data-offer="' + s.id + '"' +
-            (s.productId ? ' data-offer-product="' + s.productId + '"' : "") + ">" +
+            (s.productId ? ' data-offer-product="' + s.productId + '"' : "") +
+            (hasDeal ? ' role="button" tabindex="0" title="' + t("offerCta") + '"' : "") + ">" +
             '<div class="media"><img src="' + s.img + '" alt="" loading="lazy" /></div>' +
-            '<div class="copy">' +
-            '<span class="tag">' + s.tag + "</span>" +
-            "<h3>" + s.title + "</h3>" +
-            (s.desc ? "<p>" + s.desc + "</p>" : "") +
-            (!s.venue
-              ? '<button class="cta" type="button" data-offer-cta="' + s.id + '">' + t("offerCta") + "</button>"
-              : "") +
-            "</div></article>"
+            (hasDeal
+              ? '<div class="copy"><button class="cta" type="button" data-offer-cta="' + s.id + '">' + t("offerCta") + "</button></div>"
+              : '<div class="copy" aria-hidden="true"></div>') +
+            "</article>"
           );
         }).join("");
 
@@ -2922,6 +2700,8 @@
         const searching = query.trim().length > 0;
         let html = "";
         let totalVisible = 0;
+        const mode = getMenuLayout();
+        const vertClass = mode === "v" ? " is-vertical" : "";
 
         if (searching) {
           const list = products.filter(function (p) {
@@ -2938,11 +2718,10 @@
           totalVisible = list.length;
           const title =
             lang === "ar" ? "نتائج البحث" : lang === "ku" ? "ئەنجامی گەڕان" : "Search results";
-          const mode = getSectionLayout("search");
           html =
             '<section class="category-block" id="sec-search">' +
-            sectionHeadHTML('<i class="fa-solid fa-magnifying-glass"></i>', title, "search") +
-            '<div class="products' + (mode === "v" ? " is-vertical" : "") + '">' +
+            sectionHeadHTML(title) +
+            '<div class="products' + vertClass + '">' +
             list.map(function (p, i) { return cardHTML(p, i * 40); }).join("") +
             "</div></section>";
         } else {
@@ -2951,11 +2730,10 @@
             const items = getFiltered(cat.id);
             if (!items.length) return "";
             totalVisible += items.length;
-            const mode = getSectionLayout(cat.id);
             return (
               '<section class="category-block" id="sec-' + cat.id + '">' +
-              sectionHeadHTML(catIcon(cat), catName(cat), cat.id) +
-              '<div class="products' + (mode === "v" ? " is-vertical" : "") + '" data-sec-products="' + cat.id + '">' +
+              sectionHeadHTML(catName(cat)) +
+              '<div class="products' + vertClass + '">' +
               items.map(function (p, i) { return cardHTML(p, i * 35); }).join("") +
               "</div></section>"
             );
@@ -3121,20 +2899,9 @@
       });
 
       els.sections.addEventListener("click", function (e) {
-        const layoutBtn = e.target.closest("[data-layout]");
+        const layoutBtn = e.target.closest("[data-layout-toggle]");
         if (layoutBtn) {
-          const secId = layoutBtn.getAttribute("data-sec");
-          const mode = layoutBtn.getAttribute("data-layout");
-          if (!secId || !mode) return;
-          setSectionLayout(secId, mode);
-          const block = layoutBtn.closest(".category-block");
-          if (!block) return;
-          const grid = block.querySelector(".products");
-          const toggles = block.querySelectorAll(".layout-btn");
-          if (grid) grid.classList.toggle("is-vertical", mode === "v");
-          toggles.forEach(function (btn) {
-            btn.classList.toggle("is-on", btn.getAttribute("data-layout") === mode);
-          });
+          setMenuLayout(getMenuLayout() === "v" ? "h" : "v");
           return;
         }
         const btn = e.target.closest("[data-add]");
@@ -3343,56 +3110,10 @@
         renderCategories();
         renderProducts();
         updateCartUI();
-        menuDataReady = true;
-        tryRevealMenu();
-      }
-
-      let introReady = false;
-      let menuDataReady = false;
-
-      function applyRevealDelays() {
-        const cats = document.querySelectorAll(".cat-btn");
-        cats.forEach(function (el, i) {
-          el.style.animationDelay = 0.42 + i * 0.05 + "s";
-        });
-        const blocks = document.querySelectorAll(".category-block");
-        blocks.forEach(function (block, bi) {
-          block.style.animationDelay = 0.48 + bi * 0.12 + "s";
-          block.querySelectorAll(".card").forEach(function (card, ci) {
-            card.style.animationDelay = 0.55 + bi * 0.1 + ci * 0.04 + "s";
-          });
-        });
-      }
-
-      function tryRevealMenu() {
-        if (!introReady || !menuDataReady) return;
-        if (document.body.classList.contains("menu-ready")) return;
-
-        applyRevealDelays();
-
-        const intro = document.getElementById("menuIntro");
-        if (intro) intro.classList.add("is-leaving");
-
-        document.body.classList.remove("menu-booting");
-        document.body.classList.add("menu-ready");
-
-        setTimeout(function () {
-          document.body.classList.add("menu-settled");
-          if (intro && intro.parentNode) intro.parentNode.removeChild(intro);
-        }, 700);
-      }
-
-      function startMenuIntro() {
-        const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        const wait = reduce ? 80 : 1550;
-        setTimeout(function () {
-          introReady = true;
-          tryRevealMenu();
-        }, wait);
       }
 
       applyI18n();
-      startMenuIntro();
+      syncLayoutToggleUI();
       loadMenu();
       resize();
       initParticles();
